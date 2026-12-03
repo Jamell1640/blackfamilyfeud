@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Black Family Feud</title>
+<title>Black Family Wars</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -235,7 +235,7 @@ h1{animation:titleIn 1.1s cubic-bezier(.2,.8,.2,1) both}
 <body>
 <div class="kente"></div>
 <canvas id="dust" aria-hidden="true"></canvas>
-<header><h1>Black Family Feud</h1><div class="tag" id="tag">WHERE THE FAMILY KNOWS BEST</div><div class="rule"></div></header>
+<header><h1>Black Family Wars</h1><div class="tag" id="tag">WHERE THE FAMILY KNOWS BEST</div><div class="rule"></div></header>
 <div class="wrap">
   <div class="scores">
     <div class="team" id="t0" tabindex="0" title="Click to set who's in control"><div class="nm" id="n0"></div><div class="sc" id="s0">0</div></div>
@@ -330,14 +330,14 @@ h1{animation:titleIn 1.1s cubic-bezier(.2,.8,.2,1) both}
 <div id="intro" role="dialog" aria-label="Welcome">
   <div>
     <div class="orb"></div><div class="ln"></div>
-    <span class="w w1">BLACK</span><span class="w w2">FAMILY</span><span class="w w3">FEUD</span>
+    <span class="w w1">BLACK</span><span class="w w2">FAMILY</span><span class="w w3">WARS</span>
     <div class="sub">WHERE THE FAMILY KNOWS BEST</div>
     <div class="ctrl"><button class="b hot" id="bshow">Start the show</button><button class="b" id="bskip">Skip intro</button></div>
   </div>
 </div>
 <div id="rcard" aria-live="polite"><div><div class="ln"></div><b id="rtitle">Round 2</b><span id="rsub">DOUBLE POINTS</span></div></div>
 <div class="modal" id="mbonus"><div class="card" style="text-align:center">
-  <h2>Bonus Feud ✦</h2>
+  <h2>Bonus Round ✦</h2>
   <p id="bwho">Bonus points for the family in control.</p>
   <div class="ctrl"><button class="b hot bp" data-p="10">+10</button><button class="b hot bp" data-p="25">+25</button><button class="b hot bp" data-p="50">+50</button><button class="b hot bp" data-p="75">+75</button><button class="b hot bp" data-p="100">+100</button></div>
   <div class="ctrl"><input class="num" id="bcust" type="number" inputmode="numeric" placeholder="Other" aria-label="Other bonus amount" style="background:#fff;color:#111;border-color:#c9a95c"><button class="b" id="bcadd">Give bonus</button><button class="b" id="bbclose">Cancel</button></div>
@@ -1445,7 +1445,7 @@ function keyData(){
 }
 function keyText(){
   const d=keyData(),fmt=q=>q.q+'\n'+q.ans.map((a,i)=>`  ${i+1}. ${a.a} - ${a.p}`).join('\n');
-  return 'BLACK FAMILY FEUD - ANSWER KEY\n\n'+d.rounds.map(r=>r.lab.toUpperCase()+': '+fmt(r.q)).join('\n\n')+'\n\nFAST MONEY\n'+d.fm.map((q,i)=>`${i+1}) `+fmt(q)).join('\n\n');
+  return 'BLACK FAMILY WARS - ANSWER KEY\n\n'+d.rounds.map(r=>r.lab.toUpperCase()+': '+fmt(r.q)).join('\n\n')+'\n\nFAST MONEY\n'+d.fm.map((q,i)=>`${i+1}) `+fmt(q)).join('\n\n');
 }
 function showKey(){
   const d=keyData(),list=q=>`<ol>${q.ans.map(a=>`<li>${esc(a.a)} — <b>${a.p}</b></li>`).join('')}</ol>`;
