@@ -1333,7 +1333,7 @@ let sound=true,ac=null;
 let vol=0.9,A=null;
 /* recorded sound files; the built-in synth sounds stay as a fallback */
 const SND={strike:{url:'sounds/strike.mp3'},reveal:{url:'sounds/reveal.mp3'},timer:{url:'sounds/timer.mp3'}};
-const decodeAll=()=>{if(!A)return;for(const k in SND){const x=SND[k];if(x.data&&!x.buf&&!x.busy){x.busy=1;A.ac.decodeAudioData(x.data.slice(0)).then(b=>{x.buf=b}).catch(()=>{x.busy=0})}}};
+const decodeAll=()=>{if(!A)return;for(const k in SND){const x=SND[k];if(x.data&&!x.buf&&!x.busy){x.busy=1;A.ac.decodeAudioData(x.data.slice(0)).then(b=>{x.buf=b;const d=b.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.02)i++;x.lead=Math.max(0,i/b.sampleRate-.002)}).catch(()=>{x.busy=0})}}};
 for(const k in SND){try{fetch(SND[k].url).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){SND[k].data=b;decodeAll()}}).catch(()=>{})}catch(e){}}
 /* intermission music: plays on the title screen and between games, fades out when a game starts */
 const MUS=new Audio();MUS.loop=true;MUS.preload='auto';let musReady=false;
@@ -1360,10 +1360,11 @@ function timerMusicStart(){if(!tmOn||!sound)return;
   if(A&&SND.timer.buf){ /* same playback route as the buzzer and bell */
     if(tmNode){try{tmNode.src.stop()}catch(e){}}
     const ac=A.ac,now=ac.currentTime,src=ac.createBufferSource(),g=ac.createGain();
-    src.buffer=SND.timer.buf;src.loop=true;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(tmVol,now+.25);
-    src.connect(g);g.connect(ac.destination);src.start();tmNode={src,g};tmPlaying=true;return}
+    src.buffer=SND.timer.buf;src.loop=true;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(tmVol,now+.004);
+    src.loopStart=SND.timer.lead||0;src.loopEnd=src.buffer.duration;
+    src.connect(g);g.connect(ac.destination);src.start(now,SND.timer.lead||0);tmNode={src,g};tmPlaying=true;return}
   if(!tmReady)return;tmPlaying=true; /* backup route while the sound is still loading */
-  TMUS.currentTime=0;TMUS.volume=0;TMUS.play().then(()=>tmFade(tmVol,250)).catch(()=>{tmPlaying=false})}
+  TMUS.currentTime=0;TMUS.volume=tmVol;TMUS.play().then(()=>{}).catch(()=>{tmPlaying=false})}
 function timerMusicStop(){if(!tmPlaying)return;tmPlaying=false;
   if(tmNode){const n=tmNode,ac=A.ac,now=ac.currentTime;tmNode=null;n.g.gain.cancelScheduledValues(now);n.g.gain.setValueAtTime(n.g.gain.value,now);n.g.gain.linearRampToValueAtTime(0,now+.45);try{n.src.stop(now+.5)}catch(e){}}
   if(!TMUS.paused)tmFade(0,450,()=>{if(!tmPlaying){TMUS.pause();TMUS.currentTime=0}})}
