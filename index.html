@@ -1332,7 +1332,7 @@ let sound=true,ac=null;
 /* ---------- stereo game-show sound engine ---------- */
 let vol=0.9,A=null;
 /* recorded sound files; the built-in synth sounds stay as a fallback */
-const SND={strike:{url:'sounds/strike.mp3'},reveal:{url:'sounds/reveal.mp3'}};
+const SND={strike:{url:'sounds/strike.mp3'},reveal:{url:'sounds/reveal.mp3'},timer:{url:'sounds/timer.mp3'}};
 const decodeAll=()=>{if(!A)return;for(const k in SND){const x=SND[k];if(x.data&&!x.buf&&!x.busy){x.busy=1;A.ac.decodeAudioData(x.data.slice(0)).then(b=>{x.buf=b}).catch(()=>{x.busy=0})}}};
 for(const k in SND){try{fetch(SND[k].url).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){SND[k].data=b;decodeAll()}}).catch(()=>{})}catch(e){}}
 /* intermission music: plays on the title screen and between games, fades out when a game starts */
@@ -1353,10 +1353,20 @@ const TMUS=new Audio();TMUS.loop=true;TMUS.preload='auto';let tmReady=false,tmT=
 let tmOn=true,tmVol=.6;try{tmOn=localStorage.getItem('bff_tmon')!=='0';const v=parseFloat(localStorage.getItem('bff_tmvol'));if(!isNaN(v))tmVol=Math.min(1,Math.max(0,v))}catch(e){}
 try{fetch('sounds/timer.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{TMUS.src=URL.createObjectURL(b);tmReady=true}).catch(()=>{TMUS.src='sounds/timer.mp3';tmReady=true})}catch(e){TMUS.src='sounds/timer.mp3';tmReady=true}
 function tmFade(to,ms,done){clearInterval(tmT);const from=TMUS.volume,t0=performance.now();tmT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);TMUS.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(tmT);done&&done()}},30)}
-function timerMusicStart(){if(!tmOn||!sound||!tmReady)return;tmPlaying=true;
+let tmNode=null;
+function timerMusicStart(){if(!tmOn||!sound)return;
   if(!MUS.paused){clearInterval(musT);MUS.volume=0;MUS.pause()}
+  try{audio()}catch(e){}
+  if(A&&SND.timer.buf){ /* same playback route as the buzzer and bell */
+    if(tmNode){try{tmNode.src.stop()}catch(e){}}
+    const ac=A.ac,now=ac.currentTime,src=ac.createBufferSource(),g=ac.createGain();
+    src.buffer=SND.timer.buf;src.loop=true;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(tmVol,now+.25);
+    src.connect(g);g.connect(ac.destination);src.start();tmNode={src,g};tmPlaying=true;return}
+  if(!tmReady)return;tmPlaying=true; /* backup route while the sound is still loading */
   TMUS.currentTime=0;TMUS.volume=0;TMUS.play().then(()=>tmFade(tmVol,250)).catch(()=>{tmPlaying=false})}
-function timerMusicStop(){if(!tmPlaying)return;tmPlaying=false;tmFade(0,450,()=>{if(!tmPlaying){TMUS.pause();TMUS.currentTime=0}})}
+function timerMusicStop(){if(!tmPlaying)return;tmPlaying=false;
+  if(tmNode){const n=tmNode,ac=A.ac,now=ac.currentTime;tmNode=null;n.g.gain.cancelScheduledValues(now);n.g.gain.setValueAtTime(n.g.gain.value,now);n.g.gain.linearRampToValueAtTime(0,now+.45);try{n.src.stop(now+.5)}catch(e){}}
+  if(!TMUS.paused)tmFade(0,450,()=>{if(!tmPlaying){TMUS.pause();TMUS.currentTime=0}})}
 /* browsers only allow sound after the first click or key press: start then if music is wanted */
 const musKick=()=>{if(musWant&&sound&&MUS.paused)musicIn()};
 addEventListener('pointerdown',musKick,true);addEventListener('keydown',musKick,true);
@@ -1761,7 +1771,7 @@ $('bwclose').onclick=()=>{$('mwin').classList.remove('show');musicOut()};
 $('vol').oninput=e=>{vol=+e.target.value;if(A)A.master.gain.setTargetAtTime(vol,A.ac.currentTime,.02);};
 const setMusVol=v=>{musVol=+v;store.set('bff_mvol',String(musVol));document.querySelectorAll('.mvol').forEach(r=>r.value=musVol);$('mvpct').textContent=Math.round(musVol*100)+'%';if(musWant&&!MUS.paused){clearInterval(musT);MUS.volume=musLevel()}else if(musWant&&musVol>0)musicIn()};
 document.querySelectorAll('.mvol').forEach(r=>r.addEventListener('input',e=>setMusVol(e.target.value)));
-const setTmVol=v=>{tmVol=+v;store.set('bff_tmvol',String(tmVol));document.querySelectorAll('.tvol').forEach(r=>r.value=tmVol);document.querySelectorAll('.tvpct').forEach(x=>x.textContent=Math.round(tmVol*100)+'%');if(tmPlaying){clearInterval(tmT);TMUS.volume=tmVol}};
+const setTmVol=v=>{tmVol=+v;store.set('bff_tmvol',String(tmVol));document.querySelectorAll('.tvol').forEach(r=>r.value=tmVol);document.querySelectorAll('.tvpct').forEach(x=>x.textContent=Math.round(tmVol*100)+'%');if(tmPlaying){clearInterval(tmT);TMUS.volume=tmVol;if(tmNode)tmNode.g.gain.setTargetAtTime(tmVol,A.ac.currentTime,.03)}};
 const setTmOn=on=>{tmOn=on;store.set('bff_tmon',on?'1':'0');document.querySelectorAll('.tmon').forEach(c=>c.checked=on);$('btm').textContent='Timer music: '+(on?'on':'off');
   if(!on)timerMusicStop();else if((timers.main&&timers.main.id)||(timers.fm&&timers.fm.id))timerMusicStart()};
 document.querySelectorAll('.tvol').forEach(r=>r.addEventListener('input',e=>setTmVol(e.target.value)));
