@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Family Feud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegant evening game show for a family celebration; warm, polished, never loud for its own sake
+   IDEA: a velvet-and-gold stage set, the answer board framed like an heirloom with a fine kente hairline
+   PICTURE: the answer board itself: emerald tiles with gold numerals that flip to ivory
+   COLOUR and TYPE: emerald stage, antique gold, ivory, deep wine accents; Playfair Display + Manrope
+   LAYOUT: title, three-part score bar, question card, 2x4 board, host console; one column on phones */
+:root{color-scheme:dark;--bg:#0f4d35;--deep:#0a3626;--emer:#16714b;--gold:#e3b24f;--gold2:#f6dc95;--ivory:#fbf4e4;--ink:#fdf8ec;--wine:#8a1c2f;--wine2:#5a0f1d;--dark:#0a3626;--red:#8a1c2f;--cream:#fbf4e4;
+  --gg:linear-gradient(135deg,#f8e2a2 0%,#e3b24f 45%,#b9862b 100%);--line:rgba(246,220,149,.42);--glass:linear-gradient(160deg,rgba(255,255,255,.09),rgba(0,0,0,.22))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse 90% 70% at 50% -10%,#24925f 0,var(--bg) 55%,#0b3c29 100%) fixed;color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.8}
+.wrap,header,.kente{position:relative;z-index:1}
+.kente{height:5px;background:repeating-linear-gradient(90deg,var(--wine) 0 26px,var(--gold) 26px 34px,#0c0c0c 34px 40px,#1e8a4c 40px 64px,var(--gold) 64px 68px,#0c0c0c 68px 72px);opacity:.9}
+header{text-align:center;padding:22px 16px 4px}
+h1{font:900 clamp(40px,7vw,78px)/1 "Playfair Display",Georgia,serif;margin:0;letter-spacing:.01em;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.tag{font:700 13px/1.4 Manrope,sans-serif;letter-spacing:.18em;color:var(--gold2);margin-top:8px;min-height:18px;transition:opacity .5s}
+.rule{width:min(320px,60vw);height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.wrap{max-width:1180px;margin:0 auto;padding:10px max(3vw,12px) 40px}
+.scores{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin:12px 0 16px}
+.team{--tc:#16714b;position:relative;background:var(--glass),linear-gradient(150deg,var(--tc),#082c1f 120%);border:1px solid var(--line);border-radius:22px;padding:12px 16px 10px;text-align:center;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.team::after{content:"In control";position:absolute;top:-11px;left:50%;transform:translateX(-50%) scale(.6);opacity:0;background:var(--gg);color:#2a1a04;font:800 11px/1 Manrope;letter-spacing:.08em;padding:6px 10px;border-radius:99px;transition:.35s}
+.team.on{transform:translateY(-3px);box-shadow:0 0 0 2px var(--gold),0 0 34px rgba(227,178,79,.45),0 16px 36px rgba(0,0,0,.45)}
+.team.on::after{opacity:1;transform:translateX(-50%) scale(1)}
+.team .nm{font:700 17px/1.3 Manrope,sans-serif;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(253,248,236,.92)}
+.team .sc{font:800 clamp(40px,6vw,62px)/1.05 "Playfair Display",serif;color:var(--ivory)}
+.team.on .sc{background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bank{background:radial-gradient(circle at 50% 0,#a8283d,var(--wine) 45%,var(--wine2));border:1px solid var(--line);border-radius:22px;padding:10px 26px;text-align:center;min-width:170px;box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18)}
+.bank .lb{font:700 12px/1.3 Manrope;letter-spacing:.06em;color:var(--gold2)}
+.bank .sc{font:800 clamp(40px,6vw,62px)/1.05 "Playfair Display",serif;color:var(--ivory)}
+.question{position:relative;background:linear-gradient(160deg,rgba(6,30,21,.75),rgba(10,54,38,.85));border:1px solid var(--line);border-radius:22px;padding:18px 24px 16px;text-align:center;font:700 clamp(21px,3vw,34px)/1.22 "Playfair Display",serif;text-wrap:balance;margin-bottom:8px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.question::before,.question::after{content:"";position:absolute;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.question::before{top:0}.question::after{bottom:0}
+.cat{display:block;margin:0 auto 6px;width:max-content;max-width:100%;font:700 12px/1 Manrope;letter-spacing:.14em;color:var(--gold2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;text-transform:uppercase}
+.cat:empty{display:none}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#cfe6d8;margin:0 6px 12px}
+.board{position:relative;background:linear-gradient(170deg,#0d4431,#072a1d);padding:16px;border-radius:26px;border:1px solid var(--gold);outline:1px solid rgba(246,220,149,.25);outline-offset:6px;box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:12px;margin:8px 6px 0}
+.tile{perspective:1000px;height:clamp(60px,9vh,86px);cursor:pointer;border:0;padding:0;background:none;font:inherit}
+.tile:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;border-radius:14px}
+.inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.tile.open .inner{transform:rotateX(180deg)}
+.tile.flip .inner{animation:flip .8s cubic-bezier(.2,.9,.25,1.15) both}
+.face,.back{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center}
+.face{background:linear-gradient(180deg,#228c5d,#11603f);border:1px solid rgba(246,220,149,.35);justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -10px 20px rgba(0,0,0,.18)}
+.tile:not(.empty):hover .face{border-color:var(--gold2)}
+.face span{color:var(--gold2);font:800 clamp(22px,3vw,34px)/1 "Playfair Display",serif;width:1.9em;height:1.9em;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--gold);background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.12),rgba(0,0,0,.25));box-shadow:0 0 18px rgba(227,178,79,.25)}
+.back{transform:rotateX(180deg);background:linear-gradient(180deg,#fffaf0,#f3e6c8);color:#0b3a28;justify-content:space-between;font:800 clamp(15px,2vw,23px)/1.1 Manrope,sans-serif;letter-spacing:.02em;text-transform:uppercase;text-align:left;overflow:hidden;border:1px solid var(--gold)}
+.back .a{padding:0 16px}
+.back .p{background:linear-gradient(180deg,#0f4d35,#082c1f);color:var(--gold2);font:800 clamp(24px,3.2vw,36px)/1 "Playfair Display",serif;align-self:stretch;display:grid;place-items:center;min-width:2.4em;border-left:1px solid var(--gold)}
+.tile.empty{cursor:default}.tile.empty .face{background:rgba(0,0,0,.18);border-color:rgba(246,220,149,.08);box-shadow:none}.tile.empty span{display:none}
+.strikes{display:flex;justify-content:center;gap:12px;min-height:48px;margin:18px 0 4px}
+.strikes b{font:900 30px/1 "Playfair Display",serif;color:var(--ivory);background:radial-gradient(circle at 50% 30%,#b3304a,var(--wine) 55%,var(--wine2));width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--gold);box-shadow:0 0 22px rgba(138,28,47,.6)}
+.status{text-align:center;font:700 14px Manrope;color:var(--gold2);min-height:20px;letter-spacing:.02em}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:10px}
+.console{margin-top:16px;background:rgba(4,24,17,.45);border:1px solid rgba(246,220,149,.18);border-radius:22px;padding:6px 12px 12px;backdrop-filter:blur(6px)}
+button.b{font:700 14px Manrope,sans-serif;letter-spacing:.02em;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.2));color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .2s,border-color .2s}
+button.b:hover{border-color:var(--gold2);box-shadow:0 0 16px rgba(227,178,79,.25);transform:translateY(-1px)}
+button.b:active{transform:scale(.97)}
+button.b:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+button.b.hot{background:var(--gg);color:#2a1a04;border-color:transparent;font-weight:800}
+button.b.x{background:linear-gradient(180deg,#a3263c,var(--wine2));border-color:rgba(246,220,149,.5)}
+button.b.pts{min-width:58px;padding:0 12px;font-weight:800;color:var(--gold2)}
+button.b.neg{color:#ffc2c9}
+button.b:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.lbl{font:700 13px Manrope;color:var(--gold2);letter-spacing:.04em}
+.num{width:84px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:700 16px Manrope;text-align:center}
+.help{text-align:center;font-size:13px;color:#b9dcc8;margin-top:14px}
+kbd{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:5px;padding:0 5px;font:700 12px Manrope}
+#bigx{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;z-index:9;background:radial-gradient(circle at 50% 50%,rgba(120,10,30,.45),rgba(20,0,5,.72) 70%);backdrop-filter:blur(2px)}
+#bigx.show{display:grid}
+#bigx div{display:flex;gap:min(3vw,3vh);align-items:center;justify-content:center}
+#bigx svg{width:min(46vh,46vw);height:min(46vh,46vw);filter:drop-shadow(0 24px 40px rgba(0,0,0,.6)) drop-shadow(0 0 46px rgba(230,40,70,.55))}
+#bigx div.three svg{width:min(28vh,28vw);height:min(28vh,28vw)}
+#bigx::before,#bigx::after{content:"";position:absolute;left:50%;top:50%;width:min(50vh,50vw);height:min(50vh,50vw);margin:calc(min(50vh,50vw)/-2) 0 0 calc(min(50vh,50vw)/-2);border-radius:50%;border:2px solid var(--gold2);opacity:0;pointer-events:none}
+#bigx.show::before{animation:ring .9s .08s cubic-bezier(.1,.7,.3,1) both}
+#bigx.show::after{animation:ring 1.1s .2s cubic-bezier(.1,.7,.3,1) both;border-color:rgba(255,90,115,.7)}
+@keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.strikes .sx{width:clamp(30px,4.6vh,48px);height:clamp(30px,4.6vh,48px);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.1),rgba(0,0,0,.4));border:1px solid var(--line);box-shadow:0 0 18px rgba(207,33,64,.35);animation:strikeIn .4s cubic-bezier(.3,1.6,.5,1) both}
+.strikes .sx svg{width:74%;height:74%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.modal{position:fixed;inset:0;background:rgba(2,14,10,.72);backdrop-filter:blur(6px);display:none;place-items:center;z-index:10;padding:16px}
+.modal.show{display:grid}
+.card{background:linear-gradient(180deg,#fffaf0,#f6ead0);color:#0b3a28;border-radius:22px;padding:24px;width:min(720px,100%);max-height:92vh;overflow:auto;border:1px solid var(--gold);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.card h2{font:800 30px/1.15 "Playfair Display",serif;margin:0 0 10px;color:#0b3a28}
+.card label{display:block;font-weight:800;margin:14px 0 6px}
+.card input,.card textarea,.card select{width:100%;font:16px Manrope,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid #c9a95c;background:#fff;color:#111}
+.card,.host{color-scheme:light}
+.card button.b:not(.hot){background:#0b3a28;color:var(--ivory);border-color:#0b3a28}
+.card button.b.x{background:var(--wine)}
+#peek{position:fixed;right:12px;bottom:12px;z-index:7;width:min(330px,calc(100vw - 24px));background:linear-gradient(180deg,#fffaf0,#f6ead0);color:#0b3a28;border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.5);border:1px solid var(--gold);display:none}
+#peek.show{display:block}
+#peek h3{margin:0 0 6px;font:800 20px/1.2 "Playfair Display",serif}
+#peek ol{margin:0;padding-left:1.5em;font-size:15px}#peek li{display:flex;justify-content:space-between;gap:10px}
+#peek li.done{opacity:.45;text-decoration:line-through}
+#peek .small{font-size:13px;margin:6px 0 0}
+.key{font-size:15px}.key h3{font:800 20px/1.2 "Playfair Display",serif;margin:16px 0 2px;color:var(--wine)}
+.key .kq{font-weight:800;margin:10px 0 2px}.key ol{margin:0;padding-left:1.6em}
+.card .mrow{display:flex;align-items:center;gap:12px;margin:16px 0 4px;font-size:15px}.mrow input{flex:1;max-width:320px}.mrow span{min-width:3em;font-weight:800}
+.vol{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;font-size:14px}.vol input{width:120px;accent-color:var(--gold)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;min-width:52px;padding:0 14px;border-radius:99px;border:1px solid #c9a95c;background:#fff;color:#0b3a28;font:700 15px Manrope,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#0b3a28;color:var(--gold2);border-color:#0b3a28}
+.seg button:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.sw{display:flex;gap:8px;margin-top:8px}
+.sw button{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #c9a95c;cursor:pointer}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}
+.clock{font:800 30px/44px "Playfair Display",serif;min-width:74px;text-align:center;background:rgba(0,0,0,.25);color:var(--gold2);border:1px solid var(--line);border-radius:99px;padding:0 12px;transition:background .3s}
+.clock.low{background:var(--wine);color:var(--ivory)}
+#fm{position:fixed;inset:0;z-index:8;background:radial-gradient(ellipse 90% 70% at 50% -10%,#24925f 0,var(--bg) 55%,#0b3c29 100%);overflow:auto;display:none}
+#fm.show{display:block}
+.fmtop{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0 16px}
+.fmtot{background:radial-gradient(circle at 50% 0,#a8283d,var(--wine) 45%,var(--wine2));border:1px solid var(--line);border-radius:22px;padding:6px 30px;text-align:center;font:700 12px Manrope;color:var(--gold2);letter-spacing:.06em}
+.fmtot b{display:block;font:800 clamp(44px,8vw,72px)/1 "Playfair Display",serif;color:var(--ivory);letter-spacing:0}
+.fmb{background:linear-gradient(170deg,#0d4431,#072a1d);border:1px solid var(--gold);outline:1px solid rgba(246,220,149,.25);outline-offset:6px;border-radius:26px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:10px;margin:0 6px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;background:linear-gradient(180deg,#228c5d,#11603f);border:1px solid rgba(246,220,149,.3);border-radius:12px;min-height:54px;align-items:stretch;font:800 clamp(14px,2vw,21px)/1.1 Manrope;text-transform:uppercase;overflow:hidden}
+.fr .t{padding:0 14px;display:flex;align-items:center}
+.fr .p{background:rgba(0,0,0,.25);color:var(--gold2);font:800 clamp(22px,3vw,32px)/1 "Playfair Display",serif;display:grid;place-items:center;border-left:1px solid rgba(246,220,149,.3)}
+.fr.on{background:linear-gradient(180deg,#fffaf0,#f3e6c8);color:#0b3a28;border-color:var(--gold)}.fr.on .p{background:#0b3a28}
+.fmwin{text-align:center;font:900 clamp(30px,6vw,56px)/1.1 "Playfair Display",serif;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;margin:12px 0}
+.host{background:linear-gradient(180deg,#fffaf0,#f6ead0);color:#0b3a28;border-radius:22px;padding:16px 18px;margin-top:16px;border:1px solid var(--gold)}
+.host h2{font:800 24px/1.2 "Playfair Display",serif;margin:0 0 6px}
+.qr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #e4d2a8}
+.qr .qt{font-weight:600}
+.qr input,.qr select{width:100%;font:16px Manrope,sans-serif;padding:9px 12px;border-radius:12px;border:1px solid #c9a95c;background:#fff;color:#111;min-height:44px}
+.host button.b{color:#2a1a04}
+@media(max-width:600px){.fmb{grid-template-columns:minmax(0,1fr);grid-auto-flow:row}.qr{grid-template-columns:minmax(0,1fr)}}
+.card textarea{min-height:300px;font:14px/1.45 ui-monospace,Menlo,monospace}
+.card p{margin:6px 0;font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.win{font:900 clamp(40px,8vw,76px)/1.05 "Playfair Display",serif;color:var(--wine);text-align:center;margin:10px 0}
+/* intro */
+#intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#0f4d35,#03140e 75%);text-align:center;padding:20px;transition:opacity .7s,visibility .7s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .orb{width:120px;height:120px;margin:0 auto 26px;border-radius:50%;background:radial-gradient(circle,rgba(246,220,149,.55),rgba(227,178,79,.12) 40%,transparent 70%);animation:orb 1.6s cubic-bezier(.2,.8,.2,1) both}
+#intro .ln{height:1px;width:min(420px,78vw);margin:0 auto 26px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);animation:draw 1s .5s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .w{display:block;font:900 clamp(54px,10vw,112px)/.95 "Playfair Display",serif;opacity:0;transform:translateY(26px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .w1{color:var(--ivory);animation-delay:.9s}#intro .w2{color:var(--gold2);animation-delay:1.25s}
+#intro .w3{background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;animation-delay:1.6s}
+#intro .sub{margin-top:18px;font:700 14px Manrope;letter-spacing:.22em;color:var(--gold2);opacity:0;animation:fade .8s 2.2s forwards}
+#intro .ctrl{margin-top:30px;opacity:0;animation:fade .8s 2.6s forwards}
+#intro button.b{min-height:52px;padding:0 30px;font-size:16px}
+@keyframes orb{from{transform:scale(.1);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{to{transform:scaleX(1)}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+/* round card + flying points */
+#rcard{position:fixed;inset:0;z-index:12;display:none;place-items:center;pointer-events:none;background:radial-gradient(circle,rgba(3,20,14,.6),rgba(3,20,14,.85))}
+#rcard.show{display:grid;animation:xbg 1.3s ease both}
+#rcard b{display:block;font:900 clamp(44px,8vw,84px)/1 "Playfair Display",serif;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
+#rcard span{display:block;margin-top:10px;font:700 15px Manrope;letter-spacing:.22em;color:var(--ivory)}
+#rcard .ln{height:1px;width:220px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.fly{position:fixed;z-index:15;pointer-events:none;background:var(--gg);color:#2a1a04;font:800 22px/1 Manrope;padding:10px 18px;border-radius:99px;box-shadow:0 0 30px rgba(246,220,149,.7)}
+.fly.neg{background:linear-gradient(180deg,#a3263c,var(--wine2));color:var(--ivory)}
+@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr);grid-auto-flow:row}.scores{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bank{grid-column:1/-1;order:-1}.row{grid-template-columns:minmax(0,1fr)}}
+
+/* fit to one screen on laptops and TVs */
+#more{position:absolute;right:0;bottom:calc(100% + 8px);width:min(640px,calc(100vw - 24px));background:rgba(4,30,21,.96);border:1px solid var(--line);border-radius:20px;padding:6px 12px 10px;box-shadow:0 20px 50px rgba(0,0,0,.55);z-index:6}
+#more[hidden]{display:none}
+.console{position:relative}
+button.b.aw{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:700px) and (min-height:540px){
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column;height:100dvh}
+  header{padding:8px 16px 0;flex:none}
+  h1{font-size:clamp(26px,5.2vh,52px)}
+  .tag{font-size:11px;margin-top:2px;min-height:15px}
+  .rule{display:none}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:1560px;padding:4px max(2vw,12px) 8px}
+  .scores{margin:6px 0 8px;gap:10px;flex:none}
+  .team{padding:6px 14px 4px;border-radius:18px}
+  .team .nm{font-size:clamp(13px,1.9vh,17px)}
+  .team .sc,.bank .sc{font-size:clamp(26px,6vh,58px)}
+  .bank{padding:6px 20px;border-radius:18px}
+  .question{padding:8px 18px;font-size:clamp(16px,3.4vh,32px);border-radius:18px;margin-bottom:0;flex:none}
+  .cat{margin-bottom:4px;padding:4px 10px;font-size:11px}
+  .meta{display:none}
+  .board{flex:1;min-height:0;margin:10px 4px 0;padding:10px;gap:8px;outline-offset:4px;border-radius:22px;grid-template-rows:repeat(4,minmax(0,1fr))}
+  .tile{height:auto;min-height:0}
+  .face span{font-size:clamp(16px,3.2vh,32px);width:auto;height:min(1.9em,84%);aspect-ratio:1}
+  .team::after{top:-9px;font-size:10px;padding:4px 9px}
+  .team .nm{margin-top:4px}
+  .back{font-size:clamp(13px,2.6vh,23px)}
+  .back .p{font-size:clamp(18px,3.6vh,34px)}
+  .strikes{min-height:0;height:clamp(28px,4.4vh,44px);margin:6px 0 0;flex:none}
+  .strikes b{width:clamp(28px,4.4vh,44px);height:clamp(28px,4.4vh,44px);font-size:clamp(18px,2.8vh,28px)}
+  .status{flex:none;min-height:18px;font-size:13px}
+  .console{flex:none;margin-top:4px;padding:2px 10px 8px;border-radius:18px}
+  .console>.ctrl{margin-top:6px;gap:6px}
+  button.b{min-height:clamp(34px,4.6vh,44px);padding:0 14px;font-size:13px}
+  button.b.pts{min-width:46px;padding:0 10px}
+  .num{min-height:clamp(34px,4.6vh,44px);width:76px}
+  .clock{font-size:24px;line-height:clamp(34px,4.6vh,44px);min-width:62px}
+  .kente{flex:none}
+}
+
+/* motion */
+@keyframes flip{0%{transform:rotateX(0)}55%{transform:rotateX(200deg)}100%{transform:rotateX(180deg)}}
+@keyframes tileIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes qIn{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(227,178,79,.3),0 16px 36px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 2px var(--gold2),0 0 44px rgba(227,178,79,.6),0 16px 36px rgba(0,0,0,.45)}}
+@keyframes shine{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(260%) skewX(-20deg)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes xin{0%{transform:scale(2.2) rotate(-8deg);opacity:0}45%{transform:scale(.94) rotate(2deg);opacity:1}70%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes xbg{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes strikeIn{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+@keyframes rowIn{0%{transform:rotateX(90deg);opacity:.3}60%{transform:rotateX(-12deg);opacity:1}100%{transform:none}}
+@keyframes lights{0%,100%{transform:translateX(-6%)}50%{transform:translateX(6%)}}
+@keyframes titleIn{from{letter-spacing:.2em;opacity:0}to{letter-spacing:.01em;opacity:1}}
+body::before{content:"";position:fixed;inset:-10% -10% auto;height:70vh;pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side at 22% 40%,rgba(246,220,149,.13),transparent),radial-gradient(closest-side at 78% 40%,rgba(138,28,47,.16),transparent);animation:lights 16s ease-in-out infinite}
+h1{animation:titleIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+.tile.enter{animation:tileIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.question.enter{animation:qIn .5s cubic-bezier(.2,.8,.2,1) both}
+.bump{animation:bump .45s cubic-bezier(.3,1.5,.5,1)}
+.team.on{animation:glow 2.6s ease-in-out infinite}
+.back::after{content:"";position:absolute;inset:0 auto 0 0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-120%) skewX(-20deg);pointer-events:none}
+.tile.flip .back::after{animation:shine .9s .45s ease-out}
+.back{position:absolute}
+.board.shake{animation:shake .45s ease}
+#bigx.show{animation:xbg .95s ease both}#bigx.show div{animation:xin .55s cubic-bezier(.2,.9,.3,1.2) both}
+.strikes b{animation:strikeIn .35s cubic-bezier(.3,1.6,.5,1) both}
+.fr.flip{animation:rowIn .6s cubic-bezier(.2,.8,.2,1) both}
+.face,.back,.fr{will-change:transform}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:20;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#intro .w,#intro .sub,#intro .ctrl{opacity:1;transform:none}#intro .ln{transform:none}}
+</style>
+</head>
+<body>
+<div class="kente"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<header><h1>Black Family Feud</h1><div class="tag" id="tag">WHERE THE FAMILY KNOWS BEST</div><div class="rule"></div></header>
+<div class="wrap">
+  <div class="scores">
+    <div class="team" id="t0" tabindex="0" title="Click to set who's in control"><div class="nm" id="n0"></div><div class="sc" id="s0">0</div></div>
+    <div class="bank"><div class="lb" id="mult">Round 1 · Single points</div><div class="sc" id="bank">0</div></div>
+    <div class="team" id="t1" tabindex="0" title="Click to set who's in control"><div class="nm" id="n1"></div><div class="sc" id="s1">0</div></div>
+  </div>
+  <div class="question" id="qbox"><span class="cat" id="cat"></span><span id="q"></span></div>
+  <div class="meta"><span id="qnum"></span><span>We surveyed 100 people. Top answers on the board.</span></div>
+  <div class="board" id="board"></div>
+  <div class="strikes" id="strikes"></div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div class="console">
+  <div class="ctrl">
+    <button class="b x" id="bx">Strike ✕</button>
+    <button class="b hot aw" id="a0">Award to</button>
+    <button class="b hot aw" id="a1">Award to</button>
+    <button class="b" id="ball">Reveal all</button>
+    <button class="b" id="bundo">Undo</button>
+    <button class="b" id="bprev">← Prev</button>
+    <button class="b" id="bnext">Next question →</button>
+    <button class="b" id="btimer">Start 20s timer</button><span class="clock" id="clock" aria-live="polite">20</span>
+    <button class="b hot" id="bfm">Fast Money</button>
+    <button class="b" id="bmore" aria-expanded="false" aria-controls="more">More ▾</button>
+  </div>
+  <div class="ctrl" id="ptsrow">
+    <span class="lbl" id="ptslbl">Points for</span>
+    <button class="b pts" data-p="5">+5</button><button class="b pts" data-p="10">+10</button><button class="b pts" data-p="15">+15</button><button class="b pts" data-p="20">+20</button><button class="b pts" data-p="25">+25</button><button class="b pts" data-p="50">+50</button><button class="b pts" data-p="100">+100</button>
+    <input class="num" id="custom" type="number" inputmode="numeric" placeholder="Custom" aria-label="Custom points"><button class="b" id="bcustom">Add</button>
+    <button class="b pts neg" data-p="-5">−5</button><button class="b pts neg" data-p="-10">−10</button><button class="b pts neg" data-p="-25">−25</button>
+    <button class="b hot" id="bbonus">Bonus ✦</button>
+  </div>
+  <div id="more" hidden>
+    <div class="ctrl">
+      <button class="b" id="bpeek">Host peek (H)</button>
+      <button class="b" id="bkey">Answer key</button>
+      <button class="b" id="bsetup">New game / teams</button>
+      <button class="b" id="bedit">Question packs</button>
+      <button class="b" id="bend">End game</button>
+    </div>
+    <div class="ctrl">
+      <button class="b" id="bsound">Sound: on</button><label class="vol">Effects <input type="range" id="vol" min="0" max="1.5" step="0.05" value="0.9" aria-label="Sound effects volume"></label><label class="vol">Music <input type="range" class="mvol" id="mvol2" min="0" max="1" step="0.05" value="0.55" aria-label="Music volume"></label><button class="b" id="btest">Test sounds</button>
+      <button class="b" id="bfull">Fullscreen (F)</button>
+    </div>
+    <p class="help">Host keys: <kbd>1</kbd>–<kbd>8</kbd> reveal · <kbd>X</kbd> strike · <kbd>A</kbd>/<kbd>L</kbd> award left/right · <kbd>N</kbd> next · <kbd>P</kbd> previous · <kbd>R</kbd> reveal all · <kbd>U</kbd> undo · <kbd>T</kbd> timer · <kbd>H</kbd> host peek · <kbd>F</kbd> fullscreen</p>
+  </div>
+  </div>
+</div>
+<div class="kente"></div>
+
+<section id="fm" aria-label="Fast Money">
+  <div class="kente"></div>
+  <div class="wrap">
+    <h1 style="text-align:center">FAST MONEY</h1>
+    <div class="fmtop">
+      <div class="fmtot"><span>Total</span><b id="fmtotal">0</b></div>
+      <div style="font-weight:800">Need <span style="color:var(--gold)">200</span> to win</div>
+    </div>
+    <div class="fmb" id="fmb"></div>
+    <div class="fmwin" id="fmwin"></div>
+    <div class="ctrl">
+      <button class="b" id="fmp0">Player 1</button>
+      <button class="b" id="fmp1">Player 2</button>
+      <button class="b" id="fmtime">Start 20s</button><span class="clock" id="fmclock" aria-live="polite">20</span>
+      <button class="b" id="fmhide">Hide Player 1 answers</button>
+      <button class="b x" id="fmdup">Duplicate! Try again</button>
+    </div>
+    <div class="host">
+      <h2 id="fmwho">Host panel</h2>
+      <p style="margin:0 0 6px;font-size:14px">Type what the player said, pick the matching survey answer, then hit Reveal.</p>
+      <div id="fmq"></div>
+    </div>
+    <div class="ctrl">
+      <button class="b hot" id="fmaward">Add total to family</button>
+      <button class="b" id="fmnew">New Fast Money questions</button>
+      <button class="b" id="fmexit">← Back to the main board</button>
+    </div>
+  </div>
+  <div class="kente"></div>
+</section>
+
+<aside id="peek" aria-label="Host answers"><h3>Host only · answers</h3><ol id="peeklist"></ol><p class="small">Press H to hide. Crossed out = already on the board.</p></aside>
+
+<div class="modal" id="mkey"><div class="card">
+  <h2>Answer key for this game</h2>
+  <p>Questions come up in this order. Copy it to your phone or print it so you can host from your seat.</p>
+  <div class="ctrl"><button class="b hot" id="bcopy">Copy answer key</button><button class="b" id="bkclose">Close</button></div>
+  <p id="kmsg" aria-live="polite"></p>
+  <div class="key" id="keylist"></div>
+</div></div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="intro" role="dialog" aria-label="Welcome">
+  <div>
+    <div class="orb"></div><div class="ln"></div>
+    <span class="w w1">BLACK</span><span class="w w2">FAMILY</span><span class="w w3">FEUD</span>
+    <div class="sub">WHERE THE FAMILY KNOWS BEST</div>
+    <div class="ctrl"><button class="b hot" id="bshow">Start the show</button><button class="b" id="bskip">Skip intro</button></div>
+  </div>
+</div>
+<div id="rcard" aria-live="polite"><div><div class="ln"></div><b id="rtitle">Round 2</b><span id="rsub">DOUBLE POINTS</span></div></div>
+<div class="modal" id="mbonus"><div class="card" style="text-align:center">
+  <h2>Bonus Feud ✦</h2>
+  <p id="bwho">Bonus points for the family in control.</p>
+  <div class="ctrl"><button class="b hot bp" data-p="10">+10</button><button class="b hot bp" data-p="25">+25</button><button class="b hot bp" data-p="50">+50</button><button class="b hot bp" data-p="75">+75</button><button class="b hot bp" data-p="100">+100</button></div>
+  <div class="ctrl"><input class="num" id="bcust" type="number" inputmode="numeric" placeholder="Other" aria-label="Other bonus amount" style="background:#fff;color:#111;border-color:#c9a95c"><button class="b" id="bcadd">Give bonus</button><button class="b" id="bbclose">Cancel</button></div>
+</div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="xg" x1="0" y1="0" x2="0" y2="1" gradientTransform="rotate(-45 .5 .5)"><stop offset="0" stop-color="#ff5a73"/><stop offset=".42" stop-color="#cf2140"/><stop offset="1" stop-color="#6e0a1c"/></linearGradient>
+    <linearGradient id="xr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset=".35" stop-color="#f0c460"/><stop offset=".7" stop-color="#b8842a"/><stop offset="1" stop-color="#f6dc95"/></linearGradient>
+    <linearGradient id="xh" x1="0" y1="0" x2="0" y2="1" gradientTransform="rotate(-45 .5 .5)"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <symbol id="xm" viewBox="0 0 100 100">
+      <g transform="rotate(45 50 50)">
+        <path d="M39 6H61V39H94V61H61V94H39V61H6V39H39Z" transform="translate(1.5 4)" fill="#2a030b" opacity=".55" stroke="#2a030b" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M39 6H61V39H94V61H61V94H39V61H6V39H39Z" fill="url(#xg)" stroke="url(#xr)" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M42 9.5H58V42H90.5V49H58H42H9.5V42H42Z" fill="url(#xh)"/>
+        <path d="M39 6H61V39H94V61H61V94H39V61H6V39H39Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round" transform="translate(50 50) scale(.86) translate(-50 -50)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<div id="bigx"><div id="xs"></div></div>
+
+<div class="modal" id="msetup"><div class="card">
+  <h2>Set up the families</h2>
+  <div class="row">
+    <div><label for="in0">Left family</label><input id="in0" value="The Johnsons"><div class="sw" id="sw0" role="group" aria-label="Left family colour"><button data-c="#16714b" style="background:#16714b" aria-label="Emerald"></button><button data-c="#7a1a2c" style="background:#7a1a2c" aria-label="Wine"></button><button data-c="#4b2a7a" style="background:#4b2a7a" aria-label="Royal purple"></button><button data-c="#1d3f6e" style="background:#1d3f6e" aria-label="Navy"></button><button data-c="#7a4a16" style="background:#7a4a16" aria-label="Bronze"></button><button data-c="#1f1f1f" style="background:#1f1f1f" aria-label="Onyx"></button></div></div>
+    <div><label for="in1">Right family</label><input id="in1" value="The Washingtons"><div class="sw" id="sw1" role="group" aria-label="Right family colour"><button data-c="#16714b" style="background:#16714b" aria-label="Emerald"></button><button data-c="#7a1a2c" style="background:#7a1a2c" aria-label="Wine"></button><button data-c="#4b2a7a" style="background:#4b2a7a" aria-label="Royal purple"></button><button data-c="#1d3f6e" style="background:#1d3f6e" aria-label="Navy"></button><button data-c="#7a4a16" style="background:#7a4a16" aria-label="Bronze"></button><button data-c="#1f1f1f" style="background:#1f1f1f" aria-label="Onyx"></button></div></div>
+  </div>
+  <label id="lp">Question pack</label>
+  <div class="seg" id="inp" role="group" aria-labelledby="lp"></div>
+  <label id="lr">Rounds</label>
+  <div class="seg" id="inr" role="group" aria-labelledby="lr"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5" aria-pressed="true">5</button><button data-v="6">6</button><button data-v="8">8</button><button data-v="10">10</button></div>
+  <label id="lg">Game ends at</label>
+  <div class="seg" id="ing" role="group" aria-labelledby="lg"><button data-v="0">Play all rounds</button><button data-v="300" aria-pressed="true">300 points</button><button data-v="500">500 points</button></div>
+  <label id="la">Scoring</label>
+  <div class="seg" id="inauto" role="group" aria-labelledby="la"><button data-v="instant" aria-pressed="true">Automatic: each answer to the family in control</button><button data-v="show">Automatic: TV show rules (clear the board or steal)</button><button data-v="off">Manual: I'll press Award</button></div>
+  <label id="lt">Answer timer</label>
+  <div class="seg" id="intm" role="group" aria-labelledby="lt"><button data-v="15">15s</button><button data-v="20" aria-pressed="true">20s</button><button data-v="30">30s</button><button data-v="45">45s</button><button data-v="60">60s</button></div>
+  <p>Rounds 1–3 pay single points, round 4 pays double, round 5 and up pay triple. Questions are shuffled every game.</p>
+  <label class="vol mrow">Music volume <input type="range" class="mvol" id="mvol1" min="0" max="1" step="0.05" value="0.55" aria-label="Music volume"><span id="mvpct">55%</span></label>
+  <div class="ctrl"><button class="b hot" id="bstart">Survey says… let's play!</button></div>
+</div></div>
+
+<div class="modal" id="medit"><div class="card">
+  <h2>Question packs</h2>
+  <label id="le">Pick a pack to edit</label>
+  <div class="seg" id="epk" role="group" aria-labelledby="le"></div>
+  <div class="ctrl" style="justify-content:flex-start"><button class="b" id="bnewp">+ New pack</button><button class="b x" id="bdelp">Delete this pack</button></div>
+  <label for="ename">Pack name</label><input id="ename" maxlength="40">
+  <p>One question per block. Start with <b>Q:</b>, add an optional <b>C:</b> line for a category, then one answer per line as <b>answer = points</b> (up to 8). Leave a blank line between questions.</p>
+  <textarea id="ta" spellcheck="false"></textarea>
+  <p id="emsg"></p>
+  <div class="ctrl"><button class="b hot" id="bsave">Save packs</button><button class="b" id="breset">Restore default packs</button><button class="b" id="bclose">Cancel</button></div>
+</div></div>
+
+<div class="modal" id="mwin"><div class="card" style="text-align:center">
+  <h2>And the winning family is…</h2>
+  <div class="win" id="wname"></div>
+  <p id="wscore"></p>
+  <div class="ctrl"><button class="b hot" id="bwfm">Play Fast Money</button><button class="b" id="bagain">Play again</button><button class="b" id="bwclose">Keep playing</button></div>
+</div></div>
+
+<script>
+{
+const DEFAULT=`Q: Name something you'll always find at a Black family cookout
+Potato salad = 30
+Spades game = 18
+Ribs on the grill = 14
+Music / a DJ = 12
+Uncle on the grill = 10
+Mac and cheese = 8
+Folding chairs = 5
+Kids running everywhere = 3
+
+Q: Name something your mama said when you were in trouble
+Wait till we get home = 32
+Who you talking to? = 20
+Keep playing = 14
+Do I look like one of your friends? = 12
+I brought you in this world = 10
+Fix your face = 7
+Because I said so = 5
+
+Q: Name something in Grandma's house you were NOT allowed to touch
+Plastic-covered couch = 34
+The good dishes = 22
+The front room = 15
+The candy dish = 10
+The thermostat = 8
+The family photos = 6
+The remote = 5
+
+Q: Name something people bring to the family reunion
+Matching T-shirts = 35
+A covered dish = 22
+Folding chairs = 13
+A cooler = 11
+Old photo albums = 8
+A new boo = 6
+A speaker = 5
+
+Q: Name a game they're playing at the family function
+Spades = 40
+Bid Whist = 20
+Dominoes = 15
+Uno = 10
+Tonk = 7
+Taboo = 4
+Monopoly = 4
+
+Q: Name something that happens at church on Sunday
+A long sermon = 28
+The choir sings = 22
+Offering plate = 15
+Somebody catches the Holy Ghost = 12
+Church fans waving = 9
+Kids fall asleep = 7
+The announcements = 7
+
+Q: Name a line dance that gets the whole family on the floor
+Electric Slide = 38
+Cupid Shuffle = 25
+The Wobble = 14
+Cha Cha Slide = 12
+Before I Let Go = 7
+Candy = 4
+
+Q: Name something that happens on Saturday morning cleaning day
+Old school music blasting = 34
+Pine-Sol smell = 24
+Clean your room = 15
+Vacuuming = 10
+Take out the trash = 8
+Wash the dishes = 6
+Can't go outside till it's done = 3
+
+Q: Name a reason the family function hasn't started yet
+Food not done = 30
+Waiting on Auntie = 22
+Everybody running late = 18
+Grill not ready = 12
+Still setting up = 9
+Somebody went to the store = 6
+Waiting on grace = 3
+
+Q: Name something you'll find in a Black family's kitchen
+Seasoning salt = 28
+A bag full of bags = 24
+Butter tub with leftovers in it = 20
+Hot sauce = 12
+Aluminum foil = 8
+Cast iron skillet = 5
+Fish fry mix = 3
+
+Q: Name something kids got told before walking into the store
+Don't touch nothing = 35
+Don't ask for nothing = 30
+Don't run = 12
+Stay right by me = 10
+Don't open that = 8
+Don't start crying = 5
+
+Q: Name a classic Black sitcom
+Fresh Prince = 30
+Martin = 25
+Living Single = 12
+Family Matters = 10
+A Different World = 9
+The Jeffersons = 7
+Good Times = 4
+Moesha = 3
+
+Q: Name something Auntie always says when she sees you
+Look how big you got = 33
+Come give me a hug = 22
+You got a boo yet? = 15
+You hungry? = 11
+You don't call nobody = 10
+You look just like your daddy = 9
+
+Q: Name a holiday dish Grandma is known for
+Mac and cheese = 30
+Sweet potato pie = 22
+Collard greens = 15
+Dressing = 12
+Peach cobbler = 10
+Pound cake = 7
+Chitlins = 4
+
+Q: Name a reason you got sent out of the room as a kid
+Grown folks talking = 40
+Being nosy = 22
+Talking back = 14
+Laughing at the wrong time = 9
+Company came over = 8
+Rolling your eyes = 7`;
+
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function parse(txt){
+  const out=[];
+  txt.split(/\n\s*\n/).forEach(block=>{
+    const lines=block.split('\n').map(l=>l.trim()).filter(Boolean);
+    if(!lines.length)return;
+    const q=lines[0].replace(/^Q:\s*/i,'');
+    const cl=lines.find(l=>/^C:/i.test(l)),cat=cl?cl.replace(/^C:\s*/i,''):'';
+    const ans=lines.slice(1).filter(l=>!/^C:/i.test(l)).map(l=>{const m=l.match(/^(.*?)\s*=\s*(\d+)\s*$/);return m?{a:m[1],p:+m[2]}:null}).filter(Boolean).slice(0,8);
+    if(q&&ans.length)out.push({q,cat,ans:ans.sort((x,y)=>y.p-x.p)});
+  });
+  return out;
+}
+const P2=`Q: Name a 90s R&B group
+Boyz II Men = 30
+TLC = 22
+Jodeci = 14
+Destiny's Child = 12
+SWV = 9
+New Edition = 7
+Dru Hill = 6
+
+Q: Name something you did on summer break as a kid
+Played outside till the streetlights came on = 35
+Rode bikes = 20
+Went to Grandma's = 15
+Ran through the sprinkler = 10
+Vacation Bible School = 10
+Chased the ice cream truck = 6
+Double Dutch = 4
+
+Q: Name a game you played outside as a kid
+Double Dutch = 25
+Hide and seek = 20
+Tag = 15
+Red light, green light = 12
+Kickball = 10
+Hopscotch = 8
+Mother may I = 6
+Four square = 4
+
+Q: Name a snack from the corner store
+Hot chips = 30
+Now and Laters = 20
+Sunflower seeds = 15
+A pickle = 12
+Little juice barrel = 10
+Lemonheads = 7
+Honey bun = 6
+
+Q: Name a dance from back in the day
+The Running Man = 25
+Kid 'n Play kick step = 20
+Cabbage Patch = 15
+Roger Rabbit = 12
+The Robot = 10
+Bankhead Bounce = 8
+Tootsie Roll = 6
+The Butterfly = 4
+
+Q: Name a Black movie that gets quoted at every function
+Friday = 35
+Coming to America = 20
+The Five Heartbeats = 12
+House Party = 10
+Boomerang = 8
+Love Jones = 6
+Soul Food = 5
+Harlem Nights = 4
+
+Q: Name a hairstyle from the 80s or 90s
+Box braids = 22
+High-top fade = 20
+Finger waves = 15
+Jheri curl = 12
+Cornrows = 12
+The bob = 9
+Baby hairs laid = 6
+Zig-zag part = 4
+
+Q: Name something every 90s kid had in their room
+Posters on the wall = 30
+Boombox = 20
+Nintendo or Sega = 18
+Walkman = 8
+Cordless phone = 8
+Bunk bed = 8
+Pager = 8
+
+Q: Name something you weren't allowed to do in the house
+Run = 25
+Slam the door = 20
+Open the fridge and stand there = 15
+Sit on the good couch = 15
+Touch the thermostat = 12
+Wear shoes in the house = 8
+Answer the phone wrong = 5
+
+Q: Name a way you knew it was time to come inside
+Streetlights came on = 50
+Mama yelled your whole name = 25
+Dinner was ready = 10
+Mama whistled = 8
+It got dark = 7`;
+
+const P3=`Q: Name something that happens at Thanksgiving dinner
+Way too much food = 25
+A family debate = 18
+Football on TV = 15
+Somebody fixes a to-go plate = 15
+Grace takes forever = 10
+The kids' table = 9
+Spades after dinner = 8
+
+Q: Name something people take home from a family dinner
+A to-go plate = 45
+Leftovers in foil = 20
+A slice of cake or pie = 15
+Somebody else's Tupperware = 10
+Extra rolls = 6
+The latest gossip = 4
+
+Q: Name something you see on Easter Sunday
+Easter speeches = 30
+New outfits = 25
+Big church hats = 15
+Egg hunt = 12
+Easter baskets = 10
+A packed church = 8
+
+Q: Name a job someone has at church
+Usher = 30
+Deacon = 22
+Choir member = 18
+Church mother = 10
+Pastor = 9
+Musician = 7
+Kitchen committee = 4
+
+Q: Name something you get for Christmas from Grandma
+Socks = 30
+Pajamas = 22
+Money in a card = 20
+A sweater = 12
+A Bible = 8
+Lotion set = 8
+
+Q: Name a song everybody knows at church
+Amazing Grace = 30
+This Little Light of Mine = 22
+Total Praise = 15
+Jesus Loves Me = 12
+Oh Happy Day = 11
+I Need You to Survive = 10
+
+Q: Name something on the New Year's Day plate
+Black-eyed peas = 35
+Collard greens = 25
+Cornbread = 15
+Ham = 10
+Chitlins = 8
+Rice = 7
+
+Q: Name something people do on New Year's Eve
+Watch night service = 35
+Count down = 25
+Fireworks = 15
+Go to a party = 12
+Bang pots and pans = 8
+Make resolutions = 5
+
+Q: Name something kids do while waiting for church to end
+Fall asleep = 30
+Draw on the program = 20
+Ask for a peppermint = 18
+Watch the clock = 12
+Ask to go to the bathroom = 10
+Get the look from Mama = 10
+
+Q: Name something Grandma keeps in her purse
+Peppermints = 40
+Tissues = 18
+Lotion = 12
+Church program = 10
+Money = 10
+A Bible = 6
+A pen = 4`;
+
+const P4=`Q: Name something you expect to see at a family cookout.
+C: Cookouts
+Music Playing Loud = 28
+Kids Running Around = 24
+Uncle On The Grill = 20
+Aunties Catching Up = 18
+Spades / Dominoes = 10
+
+Q: Name a food that disappears first at a family gathering.
+C: Food
+Macaroni & Cheese = 38
+Potato Salad = 25
+Fried Chicken = 18
+Rolls / Cornbread = 10
+Dessert Table = 9
+
+Q: Name something an auntie might ask you when she hasn't seen you in a while.
+C: Aunties
+When You Getting Married? = 32
+How's Work / School? = 24
+You Remember Me? = 18
+You Gained / Lost Weight? = 14
+Where's Your Partner? = 12
+
+Q: Name something family members debate about at a reunion.
+C: Family Reunions
+Who Makes The Best Dish = 30
+Family History / Stories = 22
+Music Volume = 18
+Old Family Drama = 15
+Who's Always Late = 15
+
+Q: Name something people do when their favorite song comes on.
+C: Music
+Start Dancing = 35
+Sing Loud With It = 28
+Call Everyone Over = 15
+Turn It All The Way Up = 12
+Start Recording = 10
+
+Q: Name something you might hear at a big family gathering.
+C: Family
+Loud Laughter Everywhere = 30
+Someone Yelling A Name = 22
+Kids Screaming Playing = 20
+Music From Another Room = 15
+Someone Giving Directions = 13
+
+Q: Name something grandparents are famous for saying.
+C: Grandparents
+Back In My Day... = 32
+Did You Eat Something? = 26
+I'm So Proud Of You = 18
+Call Me When You Get There = 12
+Don't Stay Out Too Late = 12
+
+Q: Name something that always happens at a family reunion.
+C: Family Reunions
+Big Group Photo = 30
+Someone Gives A Speech = 22
+Hugs That Last Forever = 20
+More Food Appears = 15
+Someone Gets Emotional = 13
+
+Q: Name something relatives ask about at family gatherings.
+C: Family
+Your Job / Career = 28
+Your Love Life = 24
+When Are Kids Coming? = 18
+Where You Living Now? = 16
+Your Health = 14
+
+Q: Name something that can start a friendly debate at family dinner.
+C: Holidays
+Best Music Era = 26
+Whose Team Winning = 22
+Secret Ingredient = 20
+Current Events = 18
+Whose Kids Most Talented = 14
+
+Q: Name something cousins do when the adults aren't watching.
+C: Cousins
+Plan Their Own Party = 28
+Take Group Selfies = 24
+Sneak Desserts Early = 20
+Play On Phones Together = 15
+Gossip About Adults = 13
+
+Q: Name something you'd find in a grandparent's living room.
+C: Childhood
+Family Photos Everywhere = 30
+Plastic Covered Sofa = 24
+Candy Dish = 18
+Old Vinyl / Records = 15
+Handmade Quilts = 13
+
+Q: Name something moms always have ready at family events.
+C: Moms
+Extra Plates & Utensils = 28
+Wet Wipes / Paper Towels = 24
+Camera Ready = 20
+Snacks For Kids = 15
+Advice For Everyone = 13
+
+Q: Name something dads do at a family cookout.
+C: Dads
+Guards The Grill Like A Job = 35
+Tells Same Story Again = 22
+Falls Asleep In Chair = 18
+Gives Grilling Advice = 13
+Controls The Music = 12
+
+Q: Name something that makes a family party instantly better.
+C: Celebration
+Perfect Playlist / DJ = 30
+Delicious Food = 28
+Dance Floor Opens = 18
+Everyone Actually Shows = 12
+No Drama Today = 12
+
+Q: Name something people always bring extra of to a cookout.
+C: Food
+Drinks / Sodas = 30
+Bags Of Ice = 24
+Plates / Napkins = 18
+Chips & Snacks = 15
+Their Appetite = 13
+
+Q: Name a type of music that gets everyone on the dance floor.
+C: Music
+Old School R&B = 32
+Line Dance Songs = 26
+Gospel Celebration = 18
+Hip-hop Classics = 14
+Slow Jams = 10
+
+Q: Name something that always gets left behind after a gathering.
+C: Family
+Tupperware Containers = 32
+Kids Toys = 22
+Jackets / Sweaters = 18
+Phone Chargers = 15
+Leftovers To Take = 13
+
+Q: Name something you might hear at Sunday family dinner.
+C: Church / Family
+Someone's Long Grace = 30
+Pass The Hot Sauce = 22
+Who Made This Dish? = 20
+Anyone Want Seconds? = 15
+Save Room For Dessert = 13
+
+Q: Name something that always makes the family laugh.
+C: Funny Family Moments
+Uncle's Dance Moves = 30
+Kids Saying Honest Truth = 26
+Inside Joke From Years Ago = 18
+Photo Fails = 14
+Grandma's One-liners = 12
+
+Q: Name something friends who are like family always do.
+C: Friends
+Show Up With Food = 30
+Help Clean Without Asking = 24
+Remember Every Birthday = 20
+Give Real Honest Advice = 14
+Stay Late To Talk = 12
+
+Q: Name something families do on Juneteenth together.
+C: Holidays
+Cookout / Barbecue = 32
+Share Family History = 24
+Wear Red Black Green = 18
+Play Music Loud = 14
+Community Parade = 12
+
+Q: Name something parents say about school at family gatherings.
+C: School
+You Better Get Those Grades = 28
+School Was Harder Back Then = 22
+What You Wanna Be? = 20
+Stay Out Of Trouble = 16
+I Pay For You To Learn = 14
+
+Q: Name something family asks about your job.
+C: Work
+How Much They Paying You? = 26
+Do You Like It There? = 22
+When You Getting Promotion? = 18
+You Working Too Much = 18
+Need Help Finding Better? = 16
+
+Q: Name something that brings Black families together fast.
+C: Black Culture
+Family Reunion Planning = 28
+Good News To Celebrate = 26
+Amazing Food = 20
+Music & Dancing = 14
+Holidays Together = 12
+
+Q: Name something that always runs out first at a cookout.
+C: Cookouts
+Ice Cold Drinks = 30
+Grilled Chicken = 24
+Paper Plates = 18
+Sodas = 15
+Empty Chairs = 13
+
+Q: Name something family wants to know about who you're dating.
+C: Dating
+Where They From? = 28
+What Do They Do For Work? = 24
+When We Meeting Them? = 20
+They Treat You Right? = 16
+They Got Good Family? = 12
+
+Q: Name something couples debate at family events.
+C: Relationships
+Whose Family To Visit = 30
+Who's Driving Home = 22
+Kids Behavior = 20
+When To Leave = 15
+Who Ate More = 13
+
+Q: Name a game played at family gatherings growing up.
+C: Childhood
+Hide And Seek = 30
+Tag You're It = 22
+Double Dutch = 20
+Spades = 15
+Red Light Green Light = 13
+
+Q: Name something kids do that embarrasses parents at gatherings.
+C: Funny Family Moments
+Repeat What They Heard At Home = 32
+Refuse To Speak To Relatives = 24
+Ask For Money Loudly = 18
+Fall Asleep Anywhere = 14
+Dance With No Rhythm = 12
+
+Q: Name something grandma makes that no one else can copy.
+C: Food
+Her Mac & Cheese = 36
+Pound Cake = 24
+Collard Greens = 18
+Fried Chicken = 12
+Sweet Tea / Lemonade = 10
+
+Q: Name something moms say when you leave a family event.
+C: Moms
+Take Some Food With You = 32
+Drive Safe Call Me = 24
+You Don't Visit Enough = 18
+Love You See You Soon = 14
+Fix Your Plate First = 12
+
+Q: Name something you hear in the kitchen on a saturday morning.
+C: Music
+Oldies Playing Low = 30
+Mom Humming Along = 22
+Pots & Pans Clanging = 20
+Kids Arguing Over TV = 15
+Someone On Phone Loud = 13
+
+Q: Name something families do every holiday without fail.
+C: Holidays
+Big Meal Together = 34
+Family Prayer = 24
+Take Lots Of Pictures = 18
+Play Music Loud = 12
+Argue Then Laugh = 12
+
+Q: Name something uncles are known for at reunions.
+C: Family
+Big Hugs Loud Laugh = 28
+Long Stories = 24
+Unwanted Grill Tips = 18
+Sleep After Eating = 16
+Giving Kids Dollars = 14
+
+Q: Name something that makes a graduation celebration special.
+C: Black Culture
+Family Traveling Far = 30
+Big Party After = 24
+Lots Of Photos = 18
+Speeches & Tears = 15
+Money In Cards = 13
+
+Q: Name something that always appears on family reunion t-shirts.
+C: Family Reunions
+Year & Family Name = 32
+Family Tree Design = 22
+Matching Bright Colors = 20
+Funny Slogan = 14
+Everyone's Names = 12
+
+Q: Name something cousins argue about.
+C: Cousins
+Who's More Mature = 26
+Who's Mom's Favorite = 22
+Game Rules = 20
+Who's Taller Now = 16
+Who Gets Last Piece = 16
+
+Q: Name something that happens when family hasn't seen each other in years.
+C: Family
+Long Hugs & Tears = 32
+You Got So Big! = 26
+Story Swapping All Night = 20
+Photo Comparing = 12
+Promise To Visit More = 10
+
+Q: Name something people do at a cookout besides eat.
+C: Social Life
+Dance = 32
+Play Cards / Dominoes = 24
+Catch Up On Gossip = 20
+Watch Kids Play = 12
+Take Pictures = 12
+
+Q: Name something that makes a Black History Month family event meaningful.
+C: Black Culture
+Elders Sharing Stories = 32
+Music & Art = 22
+Good Food Together = 18
+Learning Something New = 15
+Community Service = 13
+
+Q: Name something that always goes wrong but becomes funny later.
+C: Funny Family Moments
+Grill Won't Light = 28
+Someone Gets Lost = 22
+Speaker Dies = 20
+Rain Starts = 16
+Store-bought Dish Arrives = 14
+
+Q: Name something that shows someone is really part of the family.
+C: Friends
+Invited To All Holidays = 30
+Has House Key / Code = 22
+Knows Family Secrets = 20
+Called Auntie / Uncle = 15
+Brings Dish Without Asking = 13
+
+Q: Name something families celebrate big.
+C: Celebration
+Graduations = 30
+New Baby = 24
+New Home = 18
+Promotion / New Job = 15
+Milestone Birthdays = 13
+
+Q: Name something you love most about family gatherings.
+C: Family
+Laughter That Won't Stop = 32
+Food Made With Love = 28
+Seeing Elders Smile = 18
+Kids Playing Together = 12
+Feeling Of Belonging = 10`;
+const DEFAULT_PACKS=()=>[{n:'Family & Cookout',t:DEFAULT},{n:'Old School',t:P2},{n:'Holidays & Church',t:P3},{n:'Family Gatherings',t:P4}];
+let packs;
+try{packs=JSON.parse(store.get('bff_packs')||'null')}catch(e){packs=null}
+if(!Array.isArray(packs)||!packs.length){packs=DEFAULT_PACKS();const old=store.get('bff_q');if(old&&old!==DEFAULT&&parse(old).length)packs.push({n:'My questions',t:old})}
+if(!store.get('bff_v2')){if(!packs.some(p=>p.n==='Family Gatherings'))packs.push({n:'Family Gatherings',t:P4});store.set('bff_packs',JSON.stringify(packs));store.set('bff_v2','1')}
+let sel=store.get('bff_sel')||'all';
+if(sel!=='all'&&!packs[+sel])sel='all';
+let bank=[];
+function buildBank(){
+  bank=sel==='all'?packs.flatMap(p=>parse(p.t)):parse(packs[+sel].t);
+  if(!bank.length)bank=packs.flatMap(p=>parse(p.t));
+  if(!bank.length)bank=parse(DEFAULT);
+}
+buildBank();
+
+const S={auto:'instant',steal:false,timer:20,teams:[{n:'The Johnsons',s:0,c:'#16714b'},{n:'The Washingtons',s:0,c:'#7a1a2c'}],rounds:5,goal:300,order:[],r:0,pot:0,strikes:0,open:[],awarded:false,ctl:0,hist:[]};
+let sound=true,ac=null;
+
+/* ---------- stereo game-show sound engine ---------- */
+let vol=0.9,A=null;
+/* recorded sound files; the built-in synth sounds stay as a fallback */
+const SND={strike:{url:'sounds/strike.mp3'},reveal:{url:'sounds/reveal.mp3'}};
+const decodeAll=()=>{if(!A)return;for(const k in SND){const x=SND[k];if(x.data&&!x.buf&&!x.busy){x.busy=1;A.ac.decodeAudioData(x.data.slice(0)).then(b=>{x.buf=b}).catch(()=>{x.busy=0})}}};
+for(const k in SND){try{fetch(SND[k].url).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){SND[k].data=b;decodeAll()}}).catch(()=>{})}catch(e){}}
+/* intermission music: plays on the title screen and between games, fades out when a game starts */
+const MUS=new Audio();MUS.loop=true;MUS.preload='auto';let musReady=false;
+/* load the track as data first (same route as the sound effects), then hand it to the player */
+try{fetch('sounds/intermission.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{MUS.src=URL.createObjectURL(b);musReady=true;if(musWant&&sound)musicIn()})
+  .catch(()=>{MUS.src='sounds/intermission.mp3';musReady=true;if(musWant&&sound)musicIn()})}catch(e){MUS.src='sounds/intermission.mp3';musReady=true}
+let musWant=false,musT=0;
+let musVol=.55;try{const v=parseFloat(localStorage.getItem('bff_mvol'));if(!isNaN(v))musVol=Math.min(1,Math.max(0,v))}catch(e){}
+const musLevel=()=>musVol;
+function musFade(to,ms,done){clearInterval(musT);const from=MUS.volume,t0=performance.now();
+  musT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);MUS.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(musT);done&&done()}},40)}
+function musicIn(){musWant=true;if(!sound||!musReady)return;
+  if(MUS.paused){MUS.volume=0;MUS.play().then(()=>musFade(musLevel(),1500)).catch(()=>{})}else musFade(musLevel(),800)}
+function musicOut(){musWant=false;if(MUS.paused)return;musFade(0,1400,()=>{if(!musWant){MUS.pause();MUS.currentTime=0}})}
+/* browsers only allow sound after the first click or key press: start then if music is wanted */
+const musKick=()=>{if(musWant&&sound&&MUS.paused)musicIn()};
+addEventListener('pointerdown',musKick,true);addEventListener('keydown',musKick,true);
+const playFile=(k,send)=>{const x=SND[k];if(!x||!x.buf)return false;const a=A,src=a.ac.createBufferSource();src.buffer=x.buf;const g=a.ac.createGain();src.connect(g);g.connect(a.comp);if(send){const sd=a.ac.createGain();sd.gain.value=send;g.connect(sd).connect(a.verb)}src.start();return true};
+function audio(){
+  if(A){if(A.ac.state==='suspended')A.ac.resume();return A}
+  const ac=new (window.AudioContext||window.webkitAudioContext)();
+  const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=8;comp.ratio.value=4;comp.attack.value=.003;comp.release.value=.2;
+  const master=ac.createGain();master.gain.value=vol;
+  const shelf=ac.createBiquadFilter();shelf.type='highshelf';shelf.frequency.value=5500;shelf.gain.value=-5;
+  const warm=ac.createBiquadFilter();warm.type='lowshelf';warm.frequency.value=180;warm.gain.value=2;
+  comp.connect(shelf).connect(warm).connect(master).connect(ac.destination);
+  // stereo hall reverb from decaying noise, different per channel for width
+  const len=ac.sampleRate*2.2,ir=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+  const verb=ac.createConvolver();verb.buffer=ir;const wet=ac.createGain();wet.gain.value=.24;verb.connect(wet).connect(comp);
+  const noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  const curve=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;curve[i]=Math.tanh(x*3.5)}
+  A={ac,comp,verb,noise,curve,master};decodeAll();return A;
+}
+function out(node,pan,send){
+  const a=A,p=a.ac.createStereoPanner?a.ac.createStereoPanner():null;
+  if(p){p.pan.value=pan;node.connect(p);p.connect(a.comp);if(send){const s=a.ac.createGain();s.gain.value=send;p.connect(s).connect(a.verb)}}
+  else{node.connect(a.comp);if(send)node.connect(a.verb)}
+}
+// one oscillator voice with envelope, optional filter sweep
+function voice({f,type='sine',t=0,dur=.5,g=.2,pan=0,att=.005,send=.3,det=0,lp=0,lpEnd=0,shape=false}){
+  const a=A,ac=a.ac,st=ac.currentTime+t;
+  const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.detune.value=det;
+  const amp=ac.createGain();amp.gain.setValueAtTime(0,st);amp.gain.linearRampToValueAtTime(g,st+att);amp.gain.exponentialRampToValueAtTime(.0005,st+dur);
+  let n=o;
+  if(shape){const w=ac.createWaveShaper();w.curve=a.curve;n.connect(w);n=w}
+  if(lp){const fl=ac.createBiquadFilter();fl.type='lowpass';fl.Q.value=2;fl.frequency.setValueAtTime(lp,st);if(lpEnd)fl.frequency.exponentialRampToValueAtTime(lpEnd,st+dur*.6);n.connect(fl);n=fl}
+  n.connect(amp);out(amp,pan,send);o.start(st);o.stop(st+dur+.05);
+}
+function noiseHit({t=0,dur=.3,g=.2,pan=0,hp=3000,send=.5}){
+  const a=A,ac=a.ac,st=ac.currentTime+t,s=ac.createBufferSource();s.buffer=a.noise;
+  const fl=ac.createBiquadFilter();fl.type='highpass';fl.frequency.value=hp;
+  const amp=ac.createGain();amp.gain.setValueAtTime(g,st);amp.gain.exponentialRampToValueAtTime(.0005,st+dur);
+  s.connect(fl).connect(amp);out(amp,pan,send);s.start(st);s.stop(st+dur+.05);
+}
+function play(fn){if(!sound)return;try{audio();fn()}catch(e){}}
+
+// warm reveal chime: soft bell partials plus a sweet fifth, gentle stereo spread
+const ding=()=>play(()=>{
+  if(playFile('reveal',.15))return;
+  const b=783.99;
+  voice({f:b,g:.26,dur:1.8,att:.004,pan:0,send:.32});
+  voice({f:b*2,g:.09,dur:1.1,att:.004,pan:-.45,send:.32});
+  voice({f:b*3,g:.035,dur:.6,att:.004,pan:.45,send:.3});
+  voice({f:b*1.5,g:.16,dur:1.6,t:.1,att:.004,pan:.3,send:.36});
+  voice({f:b*3,g:.04,dur:.7,t:.1,att:.004,pan:-.3,send:.3});
+  voice({f:b/2,type:'triangle',g:.1,dur:.9,att:.01,send:.15});
+});
+// strike buzzer: still a clear 'wrong', but rounder and less harsh
+const buzz=()=>play(()=>{
+  if(playFile('strike',.1))return;
+  [[146.8,-.6],[147.8,.6],[220,-.25],[221.5,.25]].forEach(([f,pan])=>
+    voice({f,type:'sawtooth',pan,g:.11,dur:.85,att:.02,lp:1500,lpEnd:700,send:.15}));
+  voice({f:73.4,type:'sine',g:.28,dur:.85,att:.02,send:0});
+});
+// warm brass fanfare with a soft pad underneath
+const brass=(f,t,dur,g)=>[-9,0,9].forEach((det,i)=>voice({f,type:'sawtooth',t,dur,g,det,pan:[-.6,0,.6][i],att:.06,lp:500,lpEnd:2200,send:.3}));
+const fanfare=()=>play(()=>{
+  [392,523.25,659.25].forEach((f,i)=>brass(f,i*.14,.38,.05));
+  [523.25,659.25,783.99].forEach(f=>brass(f,.44,1.7,.042));
+  [261.63,329.63,392].forEach((f,i)=>voice({f,type:'triangle',t:.44,dur:1.9,g:.07,att:.15,pan:[-.5,0,.5][i],send:.45}));
+  voice({f:130.81,type:'sine',t:.44,dur:1.7,g:.2,att:.05,send:.1});
+  noiseHit({t:.44,dur:1.4,g:.04,hp:8000,pan:-.4,send:.6});noiseHit({t:.46,dur:1.3,g:.035,hp:8000,pan:.4,send:.6});
+});
+// soft airy whoosh when a new question slides in
+const whoosh=()=>play(()=>{
+  const a=A,ac=a.ac,st=ac.currentTime,s=ac.createBufferSource();s.buffer=a.noise;
+  const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(400,st);f.frequency.exponentialRampToValueAtTime(3200,st+.45);
+  const g=ac.createGain();g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.16,st+.2);g.gain.exponentialRampToValueAtTime(.001,st+.6);
+  const p=ac.createStereoPanner?ac.createStereoPanner():null;
+  s.connect(f).connect(g);if(p){p.pan.setValueAtTime(-.7,st);p.pan.linearRampToValueAtTime(.7,st+.55);g.connect(p);p.connect(a.comp)}else g.connect(a.comp);
+  s.start(st);s.stop(st+.65);
+});
+let tickSide=1;
+const tick=urgent=>play(()=>{tickSide=-tickSide;
+  voice({f:urgent?987.8:659.3,type:'sine',g:.3,dur:.22,pan:tickSide*.6,send:.12});
+  voice({f:urgent?3951:2637,type:'sine',g:.025,dur:.05,pan:tickSide*.6,send:.05});
+});
+
+const mult=()=>S.r<3?1:S.r===3?2:3;
+const cur=()=>bank[S.order[S.r%S.order.length]];
+const snap=()=>{S.hist.push(JSON.stringify({steal:S.steal,t:S.teams,pot:S.pot,strikes:S.strikes,open:S.open,awarded:S.awarded,ctl:S.ctl,r:S.r}));if(S.hist.length>60)S.hist.shift()};
+
+function shuffle(){const a=bank.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+let lastKey='',prevOpen=[];
+function countTo(el,to){
+  const from=+el.dataset.v||0;if(from===to){el.textContent=to;return}
+  el.dataset.v=to;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to;return}
+  const t0=performance.now(),d=700;cancelAnimationFrame(el._raf);
+  const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)el._raf=requestAnimationFrame(step)};
+  el._raf=requestAnimationFrame(step);
+}
+function render(){
+  const q=cur(),m=mult();
+  $('cat').textContent=q.cat||'';
+  $('ptslbl').textContent='Points for '+S.teams[S.ctl].n;
+  [0,1].forEach(i=>{$('t'+i).style.setProperty('--tc',S.teams[i].c||'#16714b');$('n'+i).textContent=S.teams[i].n;countTo($('s'+i),S.teams[i].s);$('t'+i).classList.toggle('on',S.ctl===i);
+    $('a'+i).textContent='Award to '+S.teams[i].n;$('a'+i).disabled=S.awarded||S.pot===0;$('a'+i).hidden=S.auto==='instant'});
+  $('status').textContent=S.steal?S.teams[S.ctl].n+' can steal: one right answer takes the bank':(S.auto==='instant'?'Points go straight to '+S.teams[S.ctl].n:'');
+  countTo($('bank'),S.pot*m);
+  $('mult').textContent=`Round ${S.r+1} of ${S.rounds} · `+(m===1?'Single':m===2?'Double':'Triple')+' points';
+  const key=S.r+'|'+S.order[S.r%S.order.length]+'|'+bank.length,fresh=key!==lastKey;
+  if(fresh){lastKey=key;prevOpen=[];$('qbox').classList.remove('enter');void $('qbox').offsetWidth;$('qbox').classList.add('enter');whoosh()}
+  $('q').textContent=q.q;
+  $('qnum').textContent=`${q.ans.length} answers on the board`;
+  let h='';
+  for(let i=0;i<8;i++){
+    const a=q.ans[i];
+    if(!a){h+=`<button class="tile empty" tabindex="-1" aria-hidden="true"><div class="inner"><div class="face"><span></span></div></div></button>`;continue}
+    const o=S.open.includes(i),nw=o&&!prevOpen.includes(i);
+    h+=`<button class="tile${o?' open':''}${nw?' flip':''}${fresh?' enter':''}" style="--d:${(i%4)*70+Math.floor(i/4)*35}ms" data-i="${i}" aria-label="${o?esc(a.a)+', '+a.p+' points':'Reveal answer '+(i+1)}"><div class="inner"><div class="face"><span>${i+1}</span></div><div class="back"><span class="a">${esc(a.a)}</span><span class="p">${a.p}</span></div></div></button>`;
+  }
+  $('board').innerHTML=h;prevOpen=S.open.slice();
+  $('strikes').innerHTML=`<span class="sx"><svg viewBox="0 0 100 100"><use href="#xm"/></svg></span>`.repeat(S.strikes);
+  $('peeklist').innerHTML=q.ans.map((a,i)=>`<li class="${S.open.includes(i)?'done':''}"><span>${esc(a.a)}</span><b>${a.p}</b></li>`).join('');
+  $('bnext').textContent=S.r+1>=S.rounds?'Final results →':'Next question →';
+}
+
+function reveal(i){
+  const q=cur();if(!q.ans[i]||S.open.includes(i))return;
+  snap();S.open.push(i);
+  if(!S.awarded){
+    S.pot+=q.ans[i].p;
+    if(S.auto==='instant'){
+      const t=S.ctl,amt=q.ans[i].p*mult();
+      setTimeout(()=>fly(t,amt,()=>{S.teams[t].s+=amt;render();if(S.goal&&S.teams[t].s>=S.goal)setTimeout(win,900)}),650);
+      if(S.steal)S.steal=false;
+    }else if(S.auto==='show'){
+      if(S.steal)setTimeout(()=>autoAward(S.ctl),950);
+      else if(S.open.length>=q.ans.length)setTimeout(()=>autoAward(S.ctl),950);
+    }
+  }
+  ding();render();
+}
+function autoAward(t){if(S.awarded||!S.pot)return;S.steal=false;award(t)}
+function stealCard(){
+  $('rtitle').textContent='Steal!';$('rsub').textContent=S.teams[S.ctl].n.toUpperCase()+' · ONE ANSWER TO STEAL';
+  const rc=$('rcard');rc.classList.remove('show');void rc.offsetWidth;rc.classList.add('show');clearTimeout(rc._t);rc._t=setTimeout(()=>rc.classList.remove('show'),1500);
+}
+function strike(){
+  if(S.auto!=='off'&&S.steal&&!S.awarded){
+    snap();buzz();S.steal=false;const orig=1-S.ctl;S.ctl=orig;
+    $('xs').className='';$('xs').innerHTML='<svg viewBox="0 0 100 100"><use href="#xm"/></svg>';const bx=$('bigx');clearTimeout(bx._t);bx.classList.remove('show');void bx.offsetWidth;bx.classList.add('show');bx._t=setTimeout(()=>bx.classList.remove('show'),950);
+    render();if(S.auto==='show'&&S.pot)setTimeout(()=>award(orig),1000);
+    return;
+  }
+  snap();S.strikes=S.strikes>=3?1:S.strikes+1;buzz();
+  if(S.strikes===3&&S.auto!=='off'&&!S.awarded){S.steal=true;S.ctl=1-S.ctl;setTimeout(stealCard,900)}
+  $('xs').className=S.strikes===3?'three':'';$('xs').innerHTML='<svg viewBox="0 0 100 100"><use href="#xm"/></svg>'.repeat(S.strikes===3?3:1);
+  const bx=$('bigx');clearTimeout(bx._t);bx.classList.remove('show');void bx.offsetWidth;bx.classList.add('show');bx._t=setTimeout(()=>bx.classList.remove('show'),950);
+  const bd=$('board');bd.classList.remove('shake');void bd.offsetWidth;bd.classList.add('shake');
+  render();
+}
+function award(t){
+  if(S.awarded||!S.pot)return;
+  snap();const amt=S.pot*mult();S.awarded=true;S.ctl=t;fanfare();render();
+  fly(t,amt,()=>{S.teams[t].s+=amt;render();confetti(t?.8:.2,90);if(S.goal&&S.teams[t].s>=S.goal)setTimeout(win,900)});
+}
+function fly(t,amt,done){
+  const tg=$('t'+t).getBoundingClientRect(),bd=$('board').getBoundingClientRect();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!tg.width){done();return}
+  const el=document.createElement('div');el.className='fly'+(amt<0?' neg':'');el.textContent=(amt>0?'+':'')+amt;document.body.appendChild(el);
+  const w=el.offsetWidth,h=el.offsetHeight,x0=bd.left+bd.width/2-w/2,y0=bd.top+Math.min(bd.height/2,innerHeight/2)-h/2,x1=tg.left+tg.width/2-w/2,y1=tg.top+tg.height/2-h/2;
+  el.style.left=x0+'px';el.style.top=y0+'px';
+  const an=el.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{transform:'translate(0,-20px) scale(1.15)',opacity:1,offset:.25},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.7)`,opacity:.9}],{duration:900,easing:'cubic-bezier(.5,0,.2,1)'});
+  an.onfinish=()=>{el.remove();done()};
+}
+function addPts(n){
+  n=Math.round(+n);if(!n)return;const t=S.ctl;snap();
+  n>0?ding():buzz();
+  fly(t,n,()=>{S.teams[t].s+=n;render();if(n>0)confetti(t?.8:.2,30);if(n>0&&S.goal&&S.teams[t].s>=S.goal)setTimeout(win,900)});
+}
+function roundCard(){
+  const m=mult();$('rtitle').textContent='Round '+(S.r+1);$('rsub').textContent=S.r+1===S.rounds?'FINAL ROUND · '+(m===1?'SINGLE':m===2?'DOUBLE':'TRIPLE')+' POINTS':(m===1?'SINGLE POINTS':m===2?'DOUBLE POINTS':'TRIPLE POINTS');
+  const rc=$('rcard');rc.classList.remove('show');void rc.offsetWidth;rc.classList.add('show');clearTimeout(rc._t);rc._t=setTimeout(()=>rc.classList.remove('show'),1300);
+}
+function prev(){
+  if(S.r===0)return;snap();S.r--;S.pot=0;S.strikes=0;S.open=[];S.awarded=false;S.steal=false;resetTimer('main',S.timer,$('clock'),$('btimer'),mainLabel);render();
+}
+function revealAll(){snap();cur().ans.forEach((_,i)=>{if(!S.open.includes(i))S.open.push(i)});ding();render()}
+function next(){
+  if(S.r+1>=S.rounds){win();return}
+  snap();S.r++;S.pot=0;S.strikes=0;S.open=[];S.awarded=false;S.steal=false;resetTimer('main',S.timer,$('clock'),$('btimer'),mainLabel);roundCard();setTimeout(render,450);
+}
+function undo(){const h=S.hist.pop();if(!h)return;const o=JSON.parse(h);S.teams=o.t;S.pot=o.pot;S.strikes=o.strikes;S.open=o.open;S.awarded=o.awarded;S.ctl=o.ctl;S.r=o.r;S.steal=!!o.steal;render()}
+function win(){
+  const [a,b]=S.teams;
+  $('wname').textContent=a.s===b.s?"It's a tie!":(a.s>b.s?a.n:b.n);
+  $('wscore').textContent=`${a.n}: ${a.s}  ·  ${b.n}: ${b.s}`;
+  fanfare();$('mwin').classList.add('show');confetti(.5,220);setTimeout(()=>{if($('mwin').classList.contains('show'))musicIn()},2600);
+}
+function start(){
+  const col=i=>{const b=$('sw'+i).querySelector('[aria-pressed=true]');return b?b.dataset.c:(i?'#7a1a2c':'#16714b')};
+  S.teams=[{n:$('in0').value.trim()||'Family 1',s:0,c:col(0)},{n:$('in1').value.trim()||'Family 2',s:0,c:col(1)}];
+  const tm=$('intm').querySelector('[aria-pressed=true]');S.timer=tm?+tm.dataset.v:20;resetTimer('main',S.timer,$('clock'),$('btimer'),mainLabel);
+  S.rounds=+$('inr').querySelector('[aria-pressed=true]').dataset.v;S.goal=+$('ing').querySelector('[aria-pressed=true]').dataset.v;
+  const pk=$('inp').querySelector('[aria-pressed=true]');sel=pk?pk.dataset.v:'all';store.set('bff_sel',sel);buildBank();
+  const au=$('inauto').querySelector('[aria-pressed=true]');S.auto=au?au.dataset.v:'instant';store.set('bff_auto',S.auto);
+  S.order=shuffle();S.r=0;S.pot=0;S.strikes=0;S.open=[];S.awarded=false;S.steal=false;S.ctl=0;S.hist=[];
+  store.set('bff_t',JSON.stringify([S.teams[0].n,S.teams[1].n,S.teams[0].c,S.teams[1].c]));
+  fmPick();
+  $('msetup').classList.remove('show');musicOut();render();fanfare();
+}
+
+document.querySelectorAll('.seg').forEach(g=>{
+  g.querySelectorAll('button').forEach(b=>{if(!b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed','false')});
+  g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))});
+});
+
+/* ---------- countdown timers ---------- */
+const timers={};
+function countdown(key,secs,clockEl,btn,label){
+  const t=timers[key];
+  if(t&&t.id){clearInterval(t.id);t.id=null;btn.textContent=label(t.left);return}
+  let left=secs;clockEl.textContent=left;clockEl.classList.remove('low');btn.textContent='Stop';
+  timers[key]={left,id:setInterval(()=>{
+    left--;timers[key].left=left;clockEl.textContent=left;clockEl.classList.toggle('low',left<=5);
+    if(left>0)tick(left<=5);
+    if(left<=0){clearInterval(timers[key].id);timers[key].id=null;buzz();btn.textContent=label(secs)}
+  },1000)};
+}
+function resetTimer(key,secs,clockEl,btn,label){const t=timers[key];if(t&&t.id)clearInterval(t.id);timers[key]=null;clockEl.textContent=secs;clockEl.classList.remove('low');btn.textContent=label(secs)}
+const mainLabel=()=>`Start ${S.timer}s timer`;
+$('btimer').onclick=()=>countdown('main',S.timer,$('clock'),$('btimer'),mainLabel);
+
+/* ---------- Fast Money ---------- */
+const FM={p:0,qs:[],a:[[],[]],hide:false,awarded:false,won:false};
+const fmSecs=()=>FM.p===0?20:25;
+const fmLabel=()=>`Start ${fmSecs()}s`;
+const fmTotal=()=>FM.a.flat().reduce((s,x)=>s+(x&&x.on?x.p:0),0);
+function fmPick(){
+  const used=new Set(S.order.slice(0,S.rounds));
+  let pool=bank.map((_,i)=>i).filter(i=>!used.has(i));
+  if(pool.length<5)pool=bank.map((_,i)=>i);
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  FM.qs=pool.slice(0,5);FM.a=[[],[]];FM.p=0;FM.hide=false;FM.awarded=false;FM.won=false;
+  $('fmwin').textContent='';
+}
+const fmShown=new Set();
+function fmBoard(){
+  let h='';
+  [0,1].forEach(p=>{for(let i=0;i<5;i++){
+    const x=FM.a[p][i],show=x&&x.on&&!(p===0&&FM.hide);
+    const k=p+'-'+i,nw=show&&!fmShown.has(k);if(show)fmShown.add(k);else fmShown.delete(k);
+    h+=`<div class="fr${show?' on':''}${nw?' flip':''}"><span class="t">${show?esc(x.t):''}</span><span class="p">${show?x.p:''}</span></div>`;
+  }});
+  $('fmb').innerHTML=h;
+  const tot=fmTotal();countTo($('fmtotal'),tot);
+  const team=S.teams[S.ctl];
+  $('fmaward').textContent=FM.awarded?'Added to '+team.n:`Add ${tot} to ${team.n}`;
+  $('fmaward').disabled=FM.awarded||!tot;
+  $('fmhide').textContent=FM.hide?'Show Player 1 answers':'Hide Player 1 answers';
+  $('fmp0').classList.toggle('hot',FM.p===0);$('fmp1').classList.toggle('hot',FM.p===1);
+  if(tot>=200&&!FM.won){FM.won=true;$('fmwin').textContent='200! FAST MONEY WINNERS!';fanfare();confetti(.5,240)}
+}
+function fmHost(){
+  $('fmwho').textContent=`Host panel · Player ${FM.p+1} · ${fmSecs()} seconds`;
+  $('fmq').innerHTML=FM.qs.map((qi,i)=>{
+    const q=bank[qi],x=FM.a[FM.p][i];
+    const opts=q.ans.map((a,j)=>`<option value="${j}">${esc(a.a)} (${a.p})</option>`).join('');
+    return `<div class="qr"><span class="qt">${i+1}. ${esc(q.q)}</span>
+      <input data-i="${i}" placeholder="What they said" value="${x?esc(x.t):''}" aria-label="Player answer ${i+1}">
+      <select data-i="${i}" aria-label="Matching survey answer ${i+1}"><option value="">Pick a match…</option>${opts}<option value="none">Not on the board (0)</option></select>
+      <button class="b hot" data-i="${i}">${x&&x.on?'Revealed ✓':'Reveal'}</button></div>`;
+  }).join('');
+}
+function fmOpen(){
+  if(!FM.qs.length)fmPick();
+  $('mwin').classList.remove('show');$('fm').classList.add('show');
+  resetTimer('fm',fmSecs(),$('fmclock'),$('fmtime'),fmLabel);
+  fmBoard();fmHost();
+}
+$('fmq').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-i]');if(!b)return;
+  const i=+b.dataset.i,row=b.parentElement,q=bank[FM.qs[i]];
+  const said=row.querySelector('input').value.trim(),m=row.querySelector('select').value;
+  if(m===''){row.querySelector('select').focus();return}
+  const pts=m==='none'?0:q.ans[+m].p;
+  FM.a[FM.p][i]={t:said||(m==='none'?'—':q.ans[+m].a),p:pts,on:true};
+  b.textContent='Revealed ✓';pts?ding():buzz();fmBoard();
+});
+[0,1].forEach(p=>$('fmp'+p).onclick=()=>{FM.p=p;if(p===1)FM.hide=true;resetTimer('fm',fmSecs(),$('fmclock'),$('fmtime'),fmLabel);fmBoard();fmHost()});
+$('fmtime').onclick=()=>countdown('fm',fmSecs(),$('fmclock'),$('fmtime'),fmLabel);
+$('fmhide').onclick=()=>{FM.hide=!FM.hide;fmBoard()};
+$('fmdup').onclick=()=>buzz();
+$('fmaward').onclick=()=>{if(FM.awarded)return;snap();S.teams[S.ctl].s+=fmTotal();FM.awarded=true;fanfare();fmBoard();render()};
+$('fmnew').onclick=()=>{fmPick();resetTimer('fm',fmSecs(),$('fmclock'),$('fmtime'),fmLabel);fmBoard();fmHost()};
+$('fmexit').onclick=()=>{$('fm').classList.remove('show');render()};
+$('bfm').onclick=fmOpen;$('bwfm').onclick=()=>{musicOut();fmOpen()};
+
+/* ---------- confetti ---------- */
+const cv=$('confetti'),cx=cv.getContext('2d');let parts=[],craf=0;
+function confetti(x,n){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio,cols=['#c8102e','#f4b400','#1e8a4c','#fff3d6','#111'];
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*1.6,v=(9+Math.random()*12)*devicePixelRatio;
+    parts.push({x:W*x,y:H*.75,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,w:(6+Math.random()*7)*devicePixelRatio,h:(9+Math.random()*9)*devicePixelRatio,c:cols[i%5],life:1})}
+  if(!craf)craf=requestAnimationFrame(tickC);
+}
+function tickC(){
+  const H=cv.height;cx.clearRect(0,0,cv.width,H);
+  parts=parts.filter(p=>p.y<H+40&&p.life>0);
+  for(const p of parts){p.vy+=.32*devicePixelRatio;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life-=.004;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,Math.cos(p.r*2));cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.life*2);cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+  craf=parts.length?requestAnimationFrame(tickC):0;
+}
+
+/* ---------- host answer key ---------- */
+function keyData(){
+  const rounds=[];for(let r=0;r<S.rounds;r++)rounds.push({lab:`Round ${r+1}`+(r<3?'':r===3?' (double)':' (triple)'),q:bank[S.order[r%S.order.length]]});
+  if(!FM.qs.length)fmPick();
+  return{rounds,fm:FM.qs.map(i=>bank[i])};
+}
+function keyText(){
+  const d=keyData(),fmt=q=>q.q+'\n'+q.ans.map((a,i)=>`  ${i+1}. ${a.a} - ${a.p}`).join('\n');
+  return 'BLACK FAMILY FEUD - ANSWER KEY\n\n'+d.rounds.map(r=>r.lab.toUpperCase()+': '+fmt(r.q)).join('\n\n')+'\n\nFAST MONEY\n'+d.fm.map((q,i)=>`${i+1}) `+fmt(q)).join('\n\n');
+}
+function showKey(){
+  const d=keyData(),list=q=>`<ol>${q.ans.map(a=>`<li>${esc(a.a)} — <b>${a.p}</b></li>`).join('')}</ol>`;
+  $('keylist').innerHTML=d.rounds.map(r=>`<h3>${esc(r.lab)}</h3><div class="kq">${esc(r.q.q)}</div>${list(r.q)}`).join('')+
+    `<h3>Fast Money</h3>`+d.fm.map((q,i)=>`<div class="kq">${i+1}. ${esc(q.q)}</div>${list(q)}`).join('');
+  $('kmsg').textContent='';$('mkey').classList.add('show');
+}
+const togglePeek=()=>$('peek').classList.toggle('show');
+$('bpeek').onclick=togglePeek;$('bkey').onclick=showKey;$('bkclose').onclick=()=>$('mkey').classList.remove('show');
+$('bcopy').onclick=()=>{try{navigator.clipboard.writeText(keyText()).then(()=>$('kmsg').textContent='Copied. Paste it into your Notes app.',()=>$('kmsg').textContent="Copy was blocked here. Select the list below and copy it by hand.")}catch(e){$('kmsg').textContent="Copy was blocked here. Select the list below and copy it by hand."}};
+
+try{const t=JSON.parse(store.get('bff_t')||'null');if(t){$('in0').value=t[0];$('in1').value=t[1]}}catch(e){}
+S.order=shuffle();render();
+{const a=store.get('bff_auto');if(a)$('inauto').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===a?'true':'false'))}
+/* swatches */
+[0,1].forEach(i=>{const g=$('sw'+i);let saved;try{saved=JSON.parse(store.get('bff_t')||'null')}catch(e){}
+  const pick=(saved&&saved[2+i])||(i?'#7a1a2c':'#16714b');
+  g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===pick?'true':'false'));
+  g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))});
+});
+/* intro */
+const closeIntro=withSound=>{$('intro').classList.add('gone');if(withSound)fanfare();setTimeout(()=>$('msetup').classList.add('show'),350)};
+musicIn();
+$('bshow').onclick=()=>closeIntro(true);$('bskip').onclick=()=>closeIntro(false);
+/* points console */
+$('ptsrow').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)addPts(+b.dataset.p)});
+$('bcustom').onclick=()=>{addPts($('custom').value);$('custom').value=''};
+$('custom').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('bcustom').click()}});
+$('bbonus').onclick=()=>{$('bwho').textContent='Bonus points for '+S.teams[S.ctl].n+'.';$('bcust').value='';$('mbonus').classList.add('show')};
+$('bbclose').onclick=()=>$('mbonus').classList.remove('show');
+$('mbonus').addEventListener('click',e=>{const b=e.target.closest('.bp');if(b){$('mbonus').classList.remove('show');addPts(+b.dataset.p)}});
+$('bcadd').onclick=()=>{const v=$('bcust').value;$('mbonus').classList.remove('show');addPts(v)};
+$('bprev').onclick=prev;
+/* rotating tagline */
+{const tags=['WHERE THE FAMILY KNOWS BEST','SURVEY SAYS…','WHO KNOWS THE FAMILY BEST?','GOOD FOOD · GOOD FOLKS · GOOD GAME'];let ti=0;
+ setInterval(()=>{const t=$('tag');t.style.opacity=0;setTimeout(()=>{ti=(ti+1)%tags.length;t.textContent=tags[ti];t.style.opacity=1},500)},4200)}
+/* gold dust */
+{const c=$('dust'),x=c.getContext('2d');let W,H,P=[];
+ const size=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio};size();addEventListener('resize',size);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(let i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.00025,vy:-(Math.random()*.00035+.00005),r:(Math.random()*1.8+.5),ph:Math.random()*6.3});
+  const loop=()=>{x.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.ph+=.02;if(p.y<-.02){p.y=1.02;p.x=Math.random()}if(p.x<0)p.x=1;if(p.x>1)p.x=0;
+    x.globalAlpha=.25+Math.sin(p.ph)*.2;x.fillStyle='#f6dc95';x.beginPath();x.arc(p.x*W,p.y*H,p.r*devicePixelRatio,0,6.283);x.fill()}
+   requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
+
+
+$('board').addEventListener('click',e=>{const t=e.target.closest('.tile[data-i]');if(t)reveal(+t.dataset.i)});
+$('bx').onclick=strike;$('a0').onclick=()=>award(0);$('a1').onclick=()=>award(1);
+$('ball').onclick=revealAll;$('bnext').onclick=next;$('bundo').onclick=undo;
+$('t0').onclick=()=>{S.ctl=0;render()};$('t1').onclick=()=>{S.ctl=1;render()};
+$('bsetup').onclick=()=>{$('msetup').classList.add('show');musicIn()};$('bstart').onclick=start;
+$('bend').onclick=win;$('bagain').onclick=()=>{$('mwin').classList.remove('show');$('msetup').classList.add('show');musicIn()};
+$('bwclose').onclick=()=>{$('mwin').classList.remove('show');musicOut()};
+$('vol').oninput=e=>{vol=+e.target.value;if(A)A.master.gain.setTargetAtTime(vol,A.ac.currentTime,.02);};
+const setMusVol=v=>{musVol=+v;store.set('bff_mvol',String(musVol));document.querySelectorAll('.mvol').forEach(r=>r.value=musVol);$('mvpct').textContent=Math.round(musVol*100)+'%';if(musWant&&!MUS.paused){clearInterval(musT);MUS.volume=musLevel()}else if(musWant&&musVol>0)musicIn()};
+document.querySelectorAll('.mvol').forEach(r=>r.addEventListener('input',e=>setMusVol(e.target.value)));
+setMusVol(musVol);
+$('btest').onclick=()=>{ding();setTimeout(buzz,900);setTimeout(fanfare,2200)};
+const toggleFull=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(err){}};
+$('bfull').onclick=toggleFull;
+$('bmore').onclick=e=>{e.stopPropagation();const m=$('more'),open=m.hidden;m.hidden=!open;$('bmore').setAttribute('aria-expanded',open);$('bmore').textContent=open?'More ▴':'More ▾'};
+document.addEventListener('click',e=>{const m=$('more');if(!m.hidden&&!m.contains(e.target)&&e.target!==$('bmore')){m.hidden=true;$('bmore').setAttribute('aria-expanded','false');$('bmore').textContent='More ▾'}});
+$('bsound').onclick=()=>{sound=!sound;$('bsound').textContent='Sound: '+(sound?'on':'off');if(!sound){clearInterval(musT);MUS.pause()}else if(musWant)musicIn()};
+function packChoices(){
+  const n=t=>parse(t).length;
+  $('inp').innerHTML=`<button data-v="all" aria-pressed="${sel==='all'}">Mix all packs (${packs.reduce((x,p)=>x+n(p.t),0)})</button>`+
+    packs.map((p,i)=>`<button data-v="${i}" aria-pressed="${sel===String(i)}">${esc(p.n)} (${n(p.t)})</button>`).join('');
+}
+packChoices();
+let work=[],ei=0,resetArm=false;
+function stash(){if(work[ei]){work[ei].n=$('ename').value.trim()||'Untitled pack';work[ei].t=$('ta').value}}
+function editPack(i){
+  ei=i;
+  $('epk').innerHTML=work.map((p,j)=>`<button data-v="${j}" aria-pressed="${j===ei}">${esc(p.n)}</button>`).join('');
+  $('ename').value=work[ei].n;$('ta').value=work[ei].t;$('bdelp').disabled=work.length<2;
+}
+$('epk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stash();editPack(+b.dataset.v)});
+$('bedit').onclick=()=>{work=packs.map(p=>({...p}));resetArm=false;$('breset').textContent='Restore default packs';$('emsg').textContent='';editPack(sel==='all'?0:+sel);$('medit').classList.add('show')};
+$('bclose').onclick=()=>$('medit').classList.remove('show');
+$('bnewp').onclick=()=>{stash();work.push({n:'New pack '+(work.length+1),t:'Q: Type your question here\nTop answer = 40\nSecond answer = 30\nThird answer = 20\nFourth answer = 10'});editPack(work.length-1);$('ename').focus();$('ename').select()};
+$('bdelp').onclick=()=>{if(work.length<2)return;work.splice(ei,1);editPack(0);$('emsg').textContent='Pack removed. Press Save packs to keep the change.'};
+$('breset').onclick=()=>{
+  if(!resetArm){resetArm=true;$('breset').textContent='Click again to replace all packs';$('emsg').textContent='This replaces every pack, including ones you made.';return}
+  work=DEFAULT_PACKS();resetArm=false;$('breset').textContent='Restore default packs';editPack(0);$('emsg').textContent='Default packs loaded. Press Save packs to use them.';
+};
+$('bsave').onclick=()=>{
+  stash();
+  const bad=work.find(p=>!parse(p.t).length);
+  if(bad){editPack(work.indexOf(bad));$('emsg').textContent=`"${bad.n}" has no readable questions. Check the Q: and = points format.`;return}
+  packs=work.map(p=>({...p}));store.set('bff_packs',JSON.stringify(packs));
+  if(sel!=='all'&&!packs[+sel])sel='all';
+  buildBank();packChoices();
+  S.order=shuffle();S.r=0;S.pot=0;S.strikes=0;S.open=[];S.awarded=false;S.hist=[];fmPick();
+  $('medit').classList.remove('show');render();
+};
+document.addEventListener('keydown',e=>{
+  if(!$('intro').classList.contains('gone')||document.querySelector('.modal.show')||$('fm').classList.contains('show')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const k=e.key.toLowerCase();
+  if(k>='1'&&k<='8')reveal(+k-1);
+  else if(k==='x')strike();else if(k==='a')award(0);else if(k==='l')award(1);
+  else if(k==='n')next();else if(k==='r')revealAll();else if(k==='u')undo();else if(k==='t')$('btimer').click();else if(k==='p')prev();else if(k==='h')togglePeek();
+  else if(k==='f')toggleFull();
+});
+}
+</script>
+</body>
+</html>
