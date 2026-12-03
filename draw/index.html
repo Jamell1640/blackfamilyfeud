@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sketch Off · Black Family Wars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Great+Vibes&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the same elegant holiday game-show stage as Black Family Wars, now a live sketch pad
+   IDEA: an artist's easel on a velvet stage: ivory paper in a gold frame, the room watching on the projector
+   PICTURE: the drawing paper itself, as large as the screen allows
+   COLOUR and TYPE: emerald stage, antique gold, ivory paper, wine accents; Playfair Display + Manrope
+   LAYOUT: score bar on top, tool rail beside the paper, host buttons below; one screen, no scrolling */
+:root{color-scheme:dark;--bg:#0f4d35;--deep:#0a3626;--gold:#e3b24f;--gold2:#f6dc95;--ivory:#fbf4e4;--ink:#fdf8ec;--wine:#8a1c2f;--wine2:#5a0f1d;--paper:#fffdf6;
+  --gg:linear-gradient(135deg,#f8e2a2 0%,#e3b24f 45%,#b9862b 100%);--line:rgba(246,220,149,.42)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:radial-gradient(ellipse 90% 70% at 50% -10%,#24925f 0,var(--bg) 55%,#0b3c29 100%);color:var(--ink);font:16px/1.4 Manrope,system-ui,sans-serif;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100dvh;-webkit-user-select:none;user-select:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.lights{height:22px;position:relative;z-index:1;overflow:hidden}.lights svg{display:block;width:100%;height:22px}
+.bulb{filter:drop-shadow(0 0 4px currentColor) drop-shadow(0 0 8px currentColor);animation:twinkle 2.6s ease-in-out infinite}
+.bulb.c0{color:#ff4058}.bulb.c1{color:#ffd166}.bulb.c2{color:#3ee07a}.bulb.c3{color:#5cc8ff}.bulb.c4{color:#fff6e0}
+@keyframes twinkle{0%,100%{opacity:1}45%,55%{opacity:.35}}
+.top{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);gap:10px;align-items:center;padding:4px 14px 8px}
+.team{--tc:#16714b;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(0,0,0,.22)),linear-gradient(150deg,var(--tc),#082c1f 120%);border:1px solid var(--line);border-radius:16px;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:box-shadow .35s,transform .35s}
+.team.on{box-shadow:0 0 0 2px var(--gold),0 0 26px rgba(227,178,79,.5);transform:translateY(-1px)}
+.team .nm{font:700 clamp(13px,1.8vh,17px) Manrope;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team .tag{font:800 10px Manrope;letter-spacing:.06em;color:#2a1a04;background:var(--gg);border-radius:99px;padding:3px 8px;margin-left:6px;opacity:0;transition:.3s}
+.team.on .tag{opacity:1}
+.team .sc{font:800 clamp(26px,4.6vh,44px)/1 "Playfair Display",serif}
+.brand{text-align:center;line-height:1}
+.brand b{display:block;font:900 clamp(18px,3vh,30px)/1 "Playfair Display",serif;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand span{font:400 clamp(16px,2.4vh,24px)/1.1 "Great Vibes",cursive;color:var(--gold2)}
+.clock{font:800 clamp(26px,4.6vh,44px)/1 "Playfair Display",serif;min-width:2.6em;text-align:center;padding:6px 12px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid var(--line);color:var(--gold2);transition:background .3s}
+.clock.low{background:var(--wine);color:var(--ivory);animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.06)}}
+.card{font:700 13px Manrope;text-align:center;padding:6px 12px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid var(--line);line-height:1.3}
+.card b{display:block;font:800 clamp(18px,2.8vh,26px)/1.1 "Playfair Display",serif;color:var(--gold2)}
+.stage{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:0 14px;min-height:0}
+.tools{display:flex;flex-direction:column;gap:8px;align-items:center;background:rgba(4,24,17,.5);border:1px solid rgba(246,220,149,.2);border-radius:20px;padding:10px 8px;overflow:auto}
+.sw{width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.7);cursor:pointer;flex:none;box-shadow:inset 0 -4px 8px rgba(0,0,0,.25)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold),0 0 14px rgba(227,178,79,.6)}
+.sz{width:42px;height:34px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer;flex:none}
+.sz i{display:block;border-radius:50%;background:var(--ivory)}
+.sz[aria-pressed=true]{background:rgba(227,178,79,.25);border-color:var(--gold)}
+.tb{width:42px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.2));color:var(--ink);font:800 11px Manrope;cursor:pointer;flex:none;padding:4px 0}
+.tb[aria-pressed=true]{background:rgba(227,178,79,.25);border-color:var(--gold)}
+.sep{width:30px;height:1px;background:var(--line);flex:none}
+.paperwrap{position:relative;min-height:0;border-radius:22px;padding:10px;background:linear-gradient(170deg,#0d4431,#072a1d);border:1px solid var(--gold);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.paperwrap::before{content:"";position:absolute;left:18px;right:18px;top:-9px;height:17px;z-index:2;pointer-events:none;border-radius:10px 10px 5px 5px;background:radial-gradient(circle at 9px 13px,#fff 8px,transparent 9px) 0 0/30px 17px repeat-x,linear-gradient(#fff,#e9f2f7);filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#pad{display:block;width:100%;height:100%;border-radius:14px;background:var(--paper);touch-action:none;cursor:crosshair;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.hint[hidden]{display:none}
+.hint{position:absolute;inset:10px;display:grid;place-items:center;pointer-events:none;color:#b9a98a;font:700 clamp(16px,2.6vh,24px) "Playfair Display",serif;text-align:center;padding:20px}
+.ctl{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:10px 14px 12px}
+button.b{font:700 14px Manrope,sans-serif;min-height:clamp(40px,5.4vh,50px);padding:0 18px;border-radius:99px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.2));color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .2s}
+button.b:active{transform:scale(.97)}
+button.b:focus-visible,.sw:focus-visible,.sz:focus-visible,.tb:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+button.b.hot{background:var(--gg);color:#2a1a04;border-color:transparent;font-weight:800}
+button.b.x{background:linear-gradient(180deg,#a3263c,var(--wine2))}
+button.b.big{font-size:17px;padding:0 28px}
+button.b[hidden]{display:none}
+#more{position:absolute;right:14px;bottom:calc(100% + 6px);width:min(520px,calc(100vw - 28px));background:rgba(4,30,21,.97);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+#more[hidden]{display:none}
+.vol{display:flex;align-items:center;gap:8px;font:700 13px Manrope}.vol input{width:110px;accent-color:var(--gold)}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:rgba(2,14,10,.72);backdrop-filter:blur(5px)}
+.ov.show{display:grid}
+.panel{background:linear-gradient(180deg,#fffaf0,#f6ead0);color:#0b3a28;border:1px solid var(--gold);border-radius:24px;padding:24px 26px;width:min(640px,100%);max-height:94dvh;overflow:auto;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55);color-scheme:light}
+.panel h2{font:800 clamp(26px,4vh,36px)/1.15 "Playfair Display",serif;margin:0 0 6px}
+.panel p{margin:6px 0;font-size:15px}
+.panel button.b:not(.hot){background:#0b3a28;color:var(--ivory);border-color:#0b3a28}
+.code{display:inline-block;font:900 clamp(34px,6vh,52px)/1 "Playfair Display",serif;letter-spacing:.12em;background:#0b3a28;color:var(--gold2);border-radius:16px;padding:10px 18px;margin:8px 0}
+.panel .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.panel label{display:block;text-align:left;font-weight:800;margin:12px 0 6px}
+.panel input[type=text]{width:100%;font:16px Manrope;padding:10px 12px;border-radius:12px;border:1px solid #c9a95c;background:#fff;color:#111}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:42px;min-width:48px;padding:0 14px;border-radius:99px;border:1px solid #c9a95c;background:#fff;color:#0b3a28;font:700 15px Manrope;cursor:pointer}
+.seg button[aria-pressed=true]{background:#0b3a28;color:var(--gold2);border-color:#0b3a28}
+.big-word{font:900 clamp(40px,8vh,76px)/1.05 "Playfair Display",serif;margin:8px 0;text-wrap:balance}
+.badge{display:inline-block;font:800 12px Manrope;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:5px 10px;margin:0 3px;border:1px solid #c9a95c}
+.badge.d1{background:#e7f6ec}.badge.d2{background:#fff3d1}.badge.d3{background:#fde3e6}
+.pts{font:800 22px "Playfair Display",serif;color:var(--wine)}
+/* reveal banner over the drawing */
+#reveal{position:fixed;left:50%;bottom:clamp(90px,14vh,130px);transform:translate(-50%,20px);z-index:15;opacity:0;pointer-events:none;transition:.45s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(180deg,#fffaf0,#f3e6c8);color:#0b3a28;border:1px solid var(--gold);border-radius:22px;padding:12px 28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5);max-width:calc(100vw - 32px)}
+#reveal.show{opacity:1;transform:translate(-50%,0)}
+#reveal small{display:block;font:800 12px Manrope;letter-spacing:.14em;color:var(--wine)}
+#reveal b{display:block;font:900 clamp(30px,6vh,58px)/1.1 "Playfair Display",serif}
+#reveal span{font:700 16px Manrope}
+/* gate */
+#gate{position:fixed;inset:0;z-index:40;display:grid;place-items:center;text-align:center;cursor:pointer;background:radial-gradient(ellipse at 50% 45%,#0f4d35,#03140e 75%);transition:opacity .6s,visibility .6s}
+#gate.gone{opacity:0;visibility:hidden}#gate:focus{outline:none}
+#gate b{display:block;font:900 clamp(36px,7vw,72px)/1 "Playfair Display",serif;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
+#gate i{display:block;font:400 clamp(30px,5vw,52px)/1.2 "Great Vibes",cursive;color:var(--gold2);font-style:normal}
+#gate .gp{margin-top:26px;display:inline-block;font:700 15px Manrope;letter-spacing:.14em;color:var(--ivory);border:1px solid var(--line);border-radius:99px;padding:12px 22px;animation:gpulse 2s ease-in-out infinite}
+@keyframes gpulse{0%,100%{box-shadow:0 0 0 0 rgba(246,220,149,.35)}50%{box-shadow:0 0 0 12px rgba(246,220,149,0)}}
+#gate .alt{margin-top:22px;font-size:14px;color:#cfe6d8}
+#gate .alt a{color:var(--gold2)}
+/* phone word cards */
+#cards{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#0f4d35,#03140e 80%);user-select:none}
+#cards.show{display:flex}
+#cards h1{margin:0;font:900 26px "Playfair Display",serif;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
+#cards .wc{width:min(440px,100%);min-height:230px;border-radius:24px;background:linear-gradient(180deg,#fffaf0,#f3e6c8);color:#0b3a28;border:1px solid var(--gold);padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;cursor:pointer}
+#cards .wc .big-word{font-size:clamp(34px,10vw,56px)}
+#cards .wc.hide .big-word,#cards .wc.hide .meta{filter:blur(14px)}
+#cards .num{font:800 14px Manrope;color:var(--wine);letter-spacing:.08em}
+#cards input{font:800 28px "Playfair Display",serif;width:150px;text-align:center;letter-spacing:.14em;padding:8px;border-radius:14px;border:1px solid var(--gold);background:#fffaf0;color:#0b3a28}
+#cards .row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+#cards .note{font-size:14px;color:#cfe6d8;max-width:440px}
+@media (max-width:820px){.top{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);}.brand,.card{display:none}}
+@media (max-height:520px){.lights{display:none}.ctl{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<header class="top">
+  <div class="team on" id="t0"><span class="nm"><span id="n0">The Johnsons</span><span class="tag">Drawing</span></span><span class="sc" id="s0">0</span></div>
+  <div class="brand"><b>Sketch Off</b><span>Black Family Wars</span></div>
+  <div class="clock" id="clock" aria-live="polite">60</div>
+  <div class="card" id="cardbox">Code <b id="codeTop">----</b>Card <span id="cardTop">1</span></div>
+  <div class="team" id="t1"><span class="nm"><span id="n1">The Washingtons</span><span class="tag">Drawing</span></span><span class="sc" id="s1">0</span></div>
+</header>
+<main class="stage">
+  <div class="tools" id="tools" role="toolbar" aria-label="Drawing tools">
+    <button class="sw" data-c="#151515" style="background:#151515" aria-label="Black" aria-pressed="true"></button>
+    <button class="sw" data-c="#d81f3c" style="background:#d81f3c" aria-label="Red" aria-pressed="false"></button>
+    <button class="sw" data-c="#1f9254" style="background:#1f9254" aria-label="Green" aria-pressed="false"></button>
+    <button class="sw" data-c="#1d5fd1" style="background:#1d5fd1" aria-label="Blue" aria-pressed="false"></button>
+    <button class="sw" data-c="#e3a21f" style="background:#e3a21f" aria-label="Gold" aria-pressed="false"></button>
+    <button class="sw" data-c="#7a4a1e" style="background:#7a4a1e" aria-label="Brown" aria-pressed="false"></button>
+    <div class="sep"></div>
+    <button class="sz" data-w="4" aria-label="Thin pen" aria-pressed="false"><i style="width:5px;height:5px"></i></button>
+    <button class="sz" data-w="9" aria-label="Medium pen" aria-pressed="true"><i style="width:10px;height:10px"></i></button>
+    <button class="sz" data-w="18" aria-label="Thick pen" aria-pressed="false"><i style="width:18px;height:18px"></i></button>
+    <div class="sep"></div>
+    <button class="tb" id="erase" aria-pressed="false">Eraser</button>
+    <button class="tb" id="undo">Undo</button>
+    <button class="tb" id="clear">Clear</button>
+  </div>
+  <div class="paperwrap"><canvas id="pad" aria-label="Drawing pad"></canvas><div class="hint" id="hint">Draw here when the timer starts</div></div>
+</main>
+<footer class="ctl">
+  <button class="b hot big" id="bstart">Start drawing</button>
+  <button class="b hot big" id="bgot" hidden>Got it! ✓</button>
+  <button class="b" id="bsteal" hidden>Other family stole it</button>
+  <button class="b x" id="bskip" hidden>Time's up / Skip</button>
+  <button class="b hot big" id="bnext" hidden>Next turn →</button>
+  <button class="b" id="bmore" aria-expanded="false">More ▾</button>
+  <div id="more" hidden>
+    <button class="b" id="bsetup">New game</button>
+    <button class="b" id="bcodes">Show word-card code</button>
+    <button class="b" id="bend">End game</button>
+    <button class="b" id="bfull">Fullscreen</button>
+    <button class="b" id="bsound">Sound: on</button>
+    <button class="b" id="btm">Timer music: on</button>
+    <label class="vol">Timer music <input type="range" id="tmvol" min="0" max="1" step="0.05" value="0.6"></label>
+    <label class="vol">Music <input type="range" id="mvol" min="0" max="1" step="0.05" value="0.5"></label>
+    <label class="vol">Effects <input type="range" id="fxvol" min="0" max="1.5" step="0.05" value="1"></label>
+  </div>
+</footer>
+
+<div id="reveal" aria-live="polite"><small id="rv1">THE WORD WAS</small><b id="rv2">Kinara</b><span id="rv3"></span></div>
+
+<div class="ov" id="setup"><div class="panel">
+  <h2>Sketch Off</h2>
+  <p>One family draws, their family guesses. Hook the tablet up to the projector; the drawer reads the secret word on a phone.</p>
+  <div class="grid2">
+    <div><label for="in0">Family 1</label><input type="text" id="in0" value="The Johnsons" maxlength="28"></div>
+    <div><label for="in1">Family 2</label><input type="text" id="in1" value="The Washingtons" maxlength="28"></div>
+  </div>
+  <label id="lt">Turns for each family</label>
+  <div class="seg" id="turns" role="group" aria-labelledby="lt"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4" aria-pressed="true">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="8">8</button></div>
+  <label id="lm">Drawing time</label>
+  <div class="seg" id="secs" role="group" aria-labelledby="lm"><button data-v="45">45s</button><button data-v="60" aria-pressed="true">60s</button><button data-v="75">75s</button><button data-v="90">90s</button></div>
+  <label id="ld">Words</label>
+  <div class="seg" id="lvl" role="group" aria-labelledby="ld"><button data-v="0" aria-pressed="true">Mixed</button><button data-v="1">Easy only</button><button data-v="2">Easy + medium</button><button data-v="3">Hard only</button></div>
+  <p>Points: easy 1 · medium 2 · hard 3. If the other family shouts it first, they steal the points.</p>
+  <div class="row"><button class="b hot big" id="bgo">Start the game</button></div>
+</div></div>
+
+<div class="ov" id="turn"><div class="panel">
+  <p id="tround">Turn 1 of 8</p>
+  <h2 id="twho">The Johnsons draw!</h2>
+  <p>Drawer: open <b>Word Cards</b> on your phone and enter</p>
+  <div class="code" id="tcode">0000</div>
+  <p>Your word is <b>card <span id="tcard">1</span></b>. Don't let anybody see it.</p>
+  <div class="row"><button class="b hot big" id="bready">Ready, start the timer</button><button class="b" id="bhowphone">How do I open Word Cards?</button></div>
+</div></div>
+
+<div class="ov" id="phonehelp"><div class="panel">
+  <h2>Word Cards on a phone</h2>
+  <p>Open this same game link on the drawer's phone and tap <b>Word cards</b> on the welcome screen. Or add <b>#cards</b> to the end of the link.</p>
+  <p>Type the 4-digit code once. Then the phone shows the word for each card number; tap the card to hide it again.</p>
+  <div class="row"><button class="b hot" id="bphok">Got it</button></div>
+</div></div>
+
+<div class="ov" id="win"><div class="panel">
+  <h2>And the best artists are…</h2>
+  <div class="big-word" id="wname" style="color:var(--wine)"></div>
+  <p id="wscore"></p>
+  <div class="row"><button class="b hot big" id="bagain">Play again</button><button class="b" id="bwclose">Close</button></div>
+</div></div>
+
+<div id="gate" role="button" tabindex="0" aria-label="Tap anywhere to begin">
+  <div><b>Sketch Off</b><i>Black Family Wars · Christmas &amp; Kwanzaa Edition</i>
+  <div class="gp">♪ Tap anywhere to begin</div>
+  <div class="alt">On the drawer's phone? <a href="#cards" id="tocards">Open Word Cards</a></div></div>
+</div>
+
+<div id="cards" aria-label="Word cards">
+  <h1>Word Cards</h1>
+  <div class="row"><label for="ccode" class="note" style="margin:0">Game code</label><input id="ccode" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off"></div>
+  <div class="wc hide" id="wc" role="button" tabindex="0" aria-label="Tap to show or hide the word">
+    <div class="num" id="cnum">CARD 1</div>
+    <div class="big-word" id="cword">Tap to show</div>
+    <div class="meta" id="cmeta"></div>
+  </div>
+  <div class="row"><button class="b" id="cprev">← Prev</button><div class="card"><span>Card</span><b id="cn">1</b></div><button class="b hot" id="cnext">Next →</button></div>
+  <p class="note">Tap the card to show or hide your word. Match the card number shown on the big screen.</p>
+  <button class="b" id="cexit">Back to the game</button>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- words: [word, difficulty 1-3, category] ---------- */
+const WORDS=[
+['Christmas tree',1,'Christmas'],['Snowman',1,'Christmas'],['Candy cane',1,'Christmas'],['Present',1,'Christmas'],['Stocking',1,'Christmas'],['Star',1,'Christmas'],
+['Bell',1,'Christmas'],['Gingerbread man',1,'Christmas'],['Reindeer',1,'Christmas'],['Santa hat',1,'Christmas'],['Wreath',1,'Christmas'],['Sled',1,'Christmas'],
+['Mittens',1,'Christmas'],['Ornament',1,'Christmas'],['Candle',1,'Kwanzaa'],['Ear of corn',1,'Kwanzaa'],['Drum',1,'Kwanzaa'],['Cake',1,'Food'],['Pie',1,'Food'],
+['Cookie',1,'Food'],['Grill',1,'Family'],['Domino',1,'Family'],['Playing cards',1,'Family'],['Church',1,'Family'],['House',1,'Family'],['Snowflake',1,'Christmas'],
+['Kinara',2,'Kwanzaa'],['Unity cup',2,'Kwanzaa'],['Christmas lights',2,'Christmas'],['Hot cocoa',2,'Christmas'],['Fireplace',2,'Christmas'],['Ugly sweater',2,'Christmas'],
+['Reunion T-shirt',2,'Family'],['Spades game',2,'Family'],['Potato salad',2,'Food'],['Mac and cheese',2,'Food'],['Sweet potato pie',2,'Food'],['Collard greens',2,'Food'],
+['Pound cake',2,'Food'],['Gift exchange',2,'Christmas'],['Snowball fight',2,'Christmas'],['Cookout',2,'Family'],['Line dance',2,'Family'],['DJ booth',2,'Family'],
+['Church fan',2,'Family'],['Mistletoe',2,'Christmas'],['Christmas card',2,'Christmas'],['Plastic-covered couch',2,'Family'],['Candy dish',2,'Family'],['Boombox',2,'Family'],
+['Double Dutch',2,'Family'],['Barbershop',2,'Family'],['Kente cloth',2,'Kwanzaa'],['Choir robe',2,'Family'],['Gift wrap',2,'Christmas'],['Ice skating',2,'Christmas'],
+['Electric Slide',3,'Family'],["Grandma's kitchen",3,'Family'],['Karamu feast',3,'Kwanzaa'],['Watch night service',3,'Family'],['Santa stuck in the chimney',3,'Christmas'],
+['Christmas morning',3,'Christmas'],['Secret Santa',3,'Christmas'],['To-go plate',3,'Food'],['Bid Whist',3,'Family'],['Family photo',3,'Family'],['Soul Train line',3,'Family'],
+['Grandpa asleep in the chair',3,'Family'],["Somebody's Tupperware",3,'Family'],['Holiday road trip',3,'Family'],['Black-eyed peas',3,'Food'],['Drum circle',3,'Kwanzaa'],
+['Christmas parade',3,'Christmas'],['Lighting the kinara',3,'Kwanzaa'],['Choir solo',3,'Family'],['Wrapping presents at midnight',3,'Christmas'],['Umoja (unity)',3,'Kwanzaa'],
+['Reindeer on the roof',3,'Christmas'],['Ugly sweater contest',3,'Christmas'],['Kids at the kids table',3,'Family']
+];
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* the deck is the same on every device for the same code: code = 3-digit seed + level digit */
+function deckFor(code){const c=String(code).padStart(4,'0'),seed=+c.slice(0,3)+1,lvl=+c[3]||0;
+  let idx=WORDS.map((w,i)=>i).filter(i=>{const d=WORDS[i][1];return lvl===0||lvl===1&&d===1||lvl===2&&d<3||lvl===3&&d===3});
+  const r=rng(seed*7919);for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return idx}
+const wordAt=(code,n)=>{const d=deckFor(code);return WORDS[d[(n-1)%d.length]]};
+const dname=['','Easy','Medium','Hard'];
+
+/* ---------- sound ---------- */
+const BASE=/\/draw\/?$/.test(location.pathname)||/\/draw\/index\.html$/.test(location.pathname)?'../sounds/':'sounds/';
+const SND={strike:{f:'strike.mp3'},reveal:{f:'reveal.mp3'},cheer:{f:'cheer.mp3'},timer:{f:'timer.mp3'},intermission:{f:'intermission.mp3'}};
+let A=null,sound=true,fxVol=1,tmVol=.6,mVol=.5,tmOn=true;
+try{const g=k=>{const v=parseFloat(store.get(k));return isNaN(v)?null:v};fxVol=g('sk_fx')??1;tmVol=g('sk_tm')??.6;mVol=g('sk_m')??.5;tmOn=store.get('sk_tmon')!=='0'}catch(e){}
+for(const k in SND){try{fetch((typeof AUD!=='undefined'&&AUD[k])||BASE+SND[k].f).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){SND[k].data=b;decodeAll()}}).catch(()=>{})}catch(e){}}
+function audio(){if(A){if(A.ac.state==='suspended')A.ac.resume();return A}
+  const ac=new (window.AudioContext||window.webkitAudioContext)();const fx=ac.createGain();fx.gain.value=fxVol;fx.connect(ac.destination);A={ac,fx};decodeAll();return A}
+function decodeAll(){if(!A)return;for(const k in SND){const x=SND[k];if(x.data&&!x.buf&&!x.busy){x.busy=1;A.ac.decodeAudioData(x.data.slice(0)).then(b=>{x.buf=b}).catch(()=>{x.busy=0})}}}
+function sfx(k,gain=1){if(!sound)return;try{audio()}catch(e){return}const x=SND[k];if(!x.buf){if(k==='strike')beep(140,.5);if(k==='reveal')beep(880,.4);return}
+  const s=A.ac.createBufferSource(),g=A.ac.createGain();s.buffer=x.buf;g.gain.value=gain;s.connect(g);g.connect(A.fx);s.start()}
+function beep(f,d){const o=A.ac.createOscillator(),g=A.ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,A.ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.ac.currentTime+d);o.connect(g);g.connect(A.fx);o.start();o.stop(A.ac.currentTime+d)}
+const loops={};
+function loopStart(k,vol,fade=.01){if(!sound)return;try{audio()}catch(e){return}const x=SND[k];if(!x.buf){setTimeout(()=>{if(loops[k]===undefined||loops[k]==='want')loopStart(k,vol,fade)},400);loops[k]='want';return}
+  loopStop(k,0);const ac=A.ac,now=ac.currentTime,s=ac.createBufferSource(),g=ac.createGain();s.buffer=x.buf;s.loop=true;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(vol,now+fade);s.connect(g);g.connect(ac.destination);s.start();loops[k]={s,g}}
+function loopStop(k,fade=.5){const n=loops[k];loops[k]=undefined;if(!n||n==='want')return;const now=A.ac.currentTime;n.g.gain.cancelScheduledValues(now);n.g.gain.setValueAtTime(n.g.gain.value,now);n.g.gain.linearRampToValueAtTime(0,now+fade);try{n.s.stop(now+fade+.05)}catch(e){}}
+function loopVol(k,v){const n=loops[k];if(n&&n!=='want')n.g.gain.setTargetAtTime(v,A.ac.currentTime,.05)}
+const musicIn=()=>loopStart('intermission',mVol,1.2),musicOut=()=>loopStop('intermission',1.2);
+const timerMusicStart=()=>{if(tmOn)loopStart('timer',tmVol,.01)},timerMusicStop=()=>loopStop('timer',.45);
+
+/* ---------- game state ---------- */
+const S={teams:[{n:'The Johnsons',s:0,c:'#16714b'},{n:'The Washingtons',s:0,c:'#7a1a2c'}],turn:0,turns:4,secs:60,lvl:0,code:'0000',phase:'idle',left:60,tid:0};
+function pick(groupId){const b=$(groupId).querySelector('[aria-pressed=true]');return b?+b.dataset.v:0}
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))}));
+document.querySelectorAll('.seg button:not([aria-pressed])').forEach(b=>b.setAttribute('aria-pressed','false'));
+const drawer=()=>S.turn%2,card=()=>S.turn+1;
+function render(){
+  [0,1].forEach(i=>{$('n'+i).textContent=S.teams[i].n;$('s'+i).textContent=S.teams[i].s;$('t'+i).style.setProperty('--tc',S.teams[i].c);$('t'+i).classList.toggle('on',drawer()===i&&S.phase!=='idle')});
+  $('codeTop').textContent=S.code;$('cardTop').textContent=card();$('clock').textContent=S.left;$('clock').classList.toggle('low',S.phase==='drawing'&&S.left<=10);
+  const ph=S.phase;$('bstart').hidden=ph!=='ready';$('bgot').hidden=ph!=='drawing';$('bsteal').hidden=ph!=='drawing';$('bskip').hidden=ph!=='drawing';$('bnext').hidden=ph!=='reveal';
+  $('hint').hidden=ph==='drawing'||strokes.length>0;
+}
+function showTurn(){S.phase='ready';$('tround').textContent=`Turn ${S.turn+1} of ${S.turns*2}`;$('twho').textContent=S.teams[drawer()].n+' draw!';$('tcode').textContent=S.code;$('tcard').textContent=card();
+  S.left=S.secs;render();$('turn').classList.add('show')}
+function startDrawing(){$('turn').classList.remove('show');clearPad();S.phase='drawing';S.left=S.secs;render();musicOut();timerMusicStart();
+  clearInterval(S.tid);S.tid=setInterval(()=>{S.left--;render();if(S.left<=5&&S.left>0&&!loops.timer)beep(S.left<=3?990:660,.1);if(S.left<=0)endTurn('time')},1000)}
+function endTurn(how){if(S.phase!=='drawing')return;clearInterval(S.tid);timerMusicStop();S.phase='reveal';
+  const w=wordAt(S.code,card()),pts=w[1];let line='';
+  if(how==='got'){S.teams[drawer()].s+=pts;line=`+${pts} for ${S.teams[drawer()].n}`;sfx('reveal');setTimeout(()=>sfx('cheer',.95),280);confetti(drawer()?.8:.2,90)}
+  else if(how==='steal'){const o=1-drawer();S.teams[o].s+=pts;line=`Stolen! +${pts} for ${S.teams[o].n}`;sfx('reveal');setTimeout(()=>sfx('cheer',.95),280);confetti(o?.8:.2,90)}
+  else{line='Nobody got it';sfx('strike')}
+  $('rv1').textContent=how==='time'?"TIME'S UP · THE WORD WAS":'THE WORD WAS';$('rv2').textContent=w[0];$('rv3').textContent=`${line} · ${dname[pts]}`;$('reveal').classList.add('show');render()}
+function nextTurn(){$('reveal').classList.remove('show');S.turn++;if(S.turn>=S.turns*2){win();return}showTurn()}
+function win(){clearInterval(S.tid);timerMusicStop();S.phase='idle';render();const [a,b]=S.teams;
+  $('wname').textContent=a.s===b.s?"It's a tie!":(a.s>b.s?a.n:b.n);$('wscore').textContent=`${a.n}: ${a.s} · ${b.n}: ${b.s}`;$('win').classList.add('show');sfx('reveal');setTimeout(()=>sfx('cheer',1.1),250);confetti(.5,220);setTimeout(musicIn,2500)}
+function newGame(){
+  S.teams[0].n=$('in0').value.trim()||'Family 1';S.teams[1].n=$('in1').value.trim()||'Family 2';S.teams.forEach(t=>t.s=0);
+  S.turns=pick('turns')||4;S.secs=pick('secs')||60;S.lvl=pick('lvl');S.code=String(Math.floor(Math.random()*1000)).padStart(3,'0')+S.lvl;S.turn=0;
+  store.set('sk_names',JSON.stringify([S.teams[0].n,S.teams[1].n]));$('setup').classList.remove('show');showTurn()}
+
+/* ---------- drawing pad ---------- */
+const pad=$('pad'),cx=pad.getContext('2d');let strokes=[],cleared=null,cur=null,penSeen=0,color='#151515',width=9,eraser=false;
+function sizePad(){const r=pad.getBoundingClientRect(),d=devicePixelRatio||1;pad.width=Math.round(r.width*d);pad.height=Math.round(r.height*d);redraw()}
+const PAPER='#fffdf6';
+function seg(st,i){const p=st.pts,W=pad.width,H=pad.height,sc=Math.min(W,H)/700;
+  const a=p[i-1],b=p[i],pr=b[2]||.5,lw=Math.max(1,st.w*sc*(st.e?2.4:(.45+pr*1.1)));
+  cx.strokeStyle=st.e?PAPER:st.c;cx.lineWidth=lw;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();
+  if(i>=2){const z=p[i-2],m1=[(z[0]+a[0])/2,(z[1]+a[1])/2],m2=[(a[0]+b[0])/2,(a[1]+b[1])/2];cx.moveTo(m1[0]*W,m1[1]*H);cx.quadraticCurveTo(a[0]*W,a[1]*H,m2[0]*W,m2[1]*H)}
+  else{cx.moveTo(a[0]*W,a[1]*H);cx.lineTo((a[0]+b[0])/2*W,(a[1]+b[1])/2*H)}cx.stroke()}
+function dot(st){const p=st.pts[0],W=pad.width,H=pad.height,sc=Math.min(W,H)/700;cx.fillStyle=st.e?PAPER:st.c;cx.beginPath();cx.arc(p[0]*W,p[1]*H,Math.max(1,st.w*sc*(st.e?1.2:.6)),0,6.283);cx.fill()}
+function redraw(){cx.fillStyle=PAPER;cx.fillRect(0,0,pad.width,pad.height);for(const st of strokes){dot(st);for(let i=1;i<st.pts.length;i++)seg(st,i)}}
+function clearPad(){strokes=[];cleared=null;redraw();render()}
+const pos=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,e.pointerType==='pen'?(e.pressure||.5):.5]};
+pad.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='pen')penSeen=performance.now();
+  if(e.pointerType==='touch'&&performance.now()-penSeen<3000)return; /* palm rejection while a pencil is in use */
+  if(cur||S.phase!=='drawing')return;e.preventDefault();pad.setPointerCapture(e.pointerId);
+  cur={id:e.pointerId,c:color,w:width,e:eraser,pts:[pos(e)]};strokes.push(cur);cleared=null;dot(cur);$('hint').hidden=true});
+pad.addEventListener('pointermove',e=>{if(!cur||e.pointerId!==cur.id)return;e.preventDefault();
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs){cur.pts.push(pos(ev));seg(cur,cur.pts.length-1)}});
+const up=e=>{if(cur&&e.pointerId===cur.id){cur=null}};
+pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',up);
+new ResizeObserver(sizePad).observe(pad);
+$('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('sw')){color=b.dataset.c;eraser=false;$('erase').setAttribute('aria-pressed','false');document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))}
+  else if(b.classList.contains('sz')){width=+b.dataset.w;document.querySelectorAll('.sz').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))}
+  else if(b.id==='erase'){eraser=!eraser;b.setAttribute('aria-pressed',eraser)}
+  else if(b.id==='undo'){if(cleared){strokes=cleared;cleared=null}else strokes.pop();redraw();render()}
+  else if(b.id==='clear'){if(strokes.length){cleared=strokes;strokes=[];redraw();render()}}});
+document.addEventListener('touchmove',e=>{if(e.target===pad)e.preventDefault()},{passive:false});
+
+/* ---------- confetti + snow + lights ---------- */
+const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30';document.body.appendChild(cv);const cc=cv.getContext('2d');let parts=[],craf=0;
+function confetti(x,n){if(reduce)return;const W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio,cols=['#d81f3c','#ffd166','#1f9254','#ffffff','#141414'];
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*1.6,v=(9+Math.random()*12)*devicePixelRatio;parts.push({x:W*x,y:H*.8,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6,vr:(Math.random()-.5)*.35,w:(6+Math.random()*7)*devicePixelRatio,h:(9+Math.random()*9)*devicePixelRatio,c:cols[i%5],l:1})}
+  if(!craf)craf=requestAnimationFrame(ctick)}
+function ctick(){const H=cv.height;cc.clearRect(0,0,cv.width,H);parts=parts.filter(p=>p.y<H+40&&p.l>0);
+  for(const p of parts){p.vy+=.32*devicePixelRatio;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.004;cc.save();cc.translate(p.x,p.y);cc.rotate(p.r);cc.scale(1,Math.cos(p.r*2));cc.fillStyle=p.c;cc.globalAlpha=Math.min(1,p.l*2);cc.fillRect(-p.w/2,-p.h/2,p.w,p.h);cc.restore()}
+  craf=parts.length?requestAnimationFrame(ctick):0}
+{const c=$('snow'),x=c.getContext('2d');let W,H;const F=[];const size=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio};size();addEventListener('resize',size);
+ if(!reduce){for(let i=0;i<80;i++)F.push({x:Math.random(),y:Math.random(),z:Math.random(),ph:Math.random()*6.3});
+  const loop=()=>{x.clearRect(0,0,W,H);for(const f of F){f.y+=.0006+f.z*.0014;f.ph+=.012;f.x+=Math.sin(f.ph)*.0003;if(f.y>1.03){f.y=-.03;f.x=Math.random()}
+    const r=(1.2+f.z*3)*devicePixelRatio;x.globalAlpha=.4+f.z*.5;x.fillStyle='#fff';x.beginPath();x.arc(f.x*W,f.y*H,r,0,6.283);x.fill()}requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
+function buildLights(){const el=$('lights'),W=el.clientWidth||innerWidth,n=Math.max(8,Math.round(W/46)),st=W/n;let d='M0 4',b='';
+  for(let i=0;i<n;i++){const cxp=st*i+st/2;d+=` Q ${cxp.toFixed(1)} 15 ${(st*(i+1)).toFixed(1)} 4`;b+=`<g class="bulb c${i%5}" style="animation-delay:${((i*.53)%2.6).toFixed(2)}s"><rect x="${(cxp-2.5).toFixed(1)}" y="8" width="5" height="4" rx="1" fill="#2b2b2b"/><ellipse cx="${cxp.toFixed(1)}" cy="16" rx="3.8" ry="5.6" fill="currentColor"/></g>`}
+  el.innerHTML=`<svg viewBox="0 0 ${W} 22" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#123b28" stroke-width="1.6"/>${b}</svg>`}
+buildLights();let lt;addEventListener('resize',()=>{clearTimeout(lt);lt=setTimeout(buildLights,150)});
+
+/* ---------- phone word cards ---------- */
+let cN=1;
+function showCard(){const code=$('ccode').value.replace(/\D/g,'');$('cn').textContent=cN;$('cnum').textContent='CARD '+cN;
+  if(code.length<4){$('cword').textContent='Enter the code';$('cmeta').textContent='';return}
+  const w=wordAt(code,cN);$('cword').textContent=w[0];$('cmeta').innerHTML='';
+  const b1=document.createElement('span');b1.className='badge d'+w[1];b1.textContent=dname[w[1]]+' · '+w[1]+(w[1]>1?' pts':' pt');
+  const b2=document.createElement('span');b2.className='badge';b2.textContent=w[2];$('cmeta').append(b1,b2)}
+function openCards(){$('gate').classList.add('gone');$('cards').classList.add('show');const sc=store.get('sk_code');if(sc&&!$('ccode').value)$('ccode').value=sc;cN=+(store.get('sk_card')||1);showCard()}
+$('ccode').addEventListener('input',()=>{store.set('sk_code',$('ccode').value);$('wc').classList.add('hide');showCard()});
+$('wc').addEventListener('click',()=>$('wc').classList.toggle('hide'));
+$('wc').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('wc').classList.toggle('hide')}});
+$('cprev').onclick=()=>{if(cN>1){cN--;store.set('sk_card',cN);$('wc').classList.add('hide');showCard()}};
+$('cnext').onclick=()=>{cN++;store.set('sk_card',cN);$('wc').classList.add('hide');showCard()};
+$('cexit').onclick=()=>{$('cards').classList.remove('show');if(location.hash==='#cards')history.replaceState(null,'',location.pathname+location.search);$('gate').classList.remove('gone')};
+$('tocards').onclick=e=>{e.preventDefault();openCards()};
+addEventListener('hashchange',()=>{if(location.hash==='#cards')openCards()});
+
+/* ---------- wiring ---------- */
+const openGate=()=>{if($('gate').classList.contains('gone'))return;$('gate').classList.add('gone');try{audio()}catch(e){}musicIn();$('setup').classList.add('show')};
+$('gate').addEventListener('click',e=>{if(e.target.closest('a'))return;openGate()});$('gate').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGate()}});
+$('bgo').onclick=newGame;$('bready').onclick=startDrawing;$('bstart').onclick=()=>$('turn').classList.add('show');
+$('bgot').onclick=()=>endTurn('got');$('bsteal').onclick=()=>endTurn('steal');$('bskip').onclick=()=>endTurn('time');$('bnext').onclick=nextTurn;
+$('bhowphone').onclick=()=>$('phonehelp').classList.add('show');$('bphok').onclick=()=>$('phonehelp').classList.remove('show');
+$('bagain').onclick=()=>{$('win').classList.remove('show');$('setup').classList.add('show')};$('bwclose').onclick=()=>$('win').classList.remove('show');
+const closeMore=()=>{$('more').hidden=true;$('bmore').setAttribute('aria-expanded','false');$('bmore').textContent='More ▾'};
+$('bmore').onclick=e=>{e.stopPropagation();const o=$('more').hidden;$('more').hidden=!o;$('bmore').setAttribute('aria-expanded',o);$('bmore').textContent=o?'More ▴':'More ▾'};
+document.addEventListener('pointerdown',e=>{if(!$('more').hidden&&!$('more').contains(e.target)&&e.target!==$('bmore'))closeMore()});
+$('bsetup').onclick=()=>{closeMore();clearInterval(S.tid);timerMusicStop();S.phase='idle';$('reveal').classList.remove('show');render();$('setup').classList.add('show');musicIn()};
+$('bcodes').onclick=()=>{closeMore();if(S.phase==='idle')return;$('tround').textContent=`Turn ${S.turn+1} of ${S.turns*2}`;$('twho').textContent=S.teams[drawer()].n+' draw!';$('tcode').textContent=S.code;$('tcard').textContent=card();$('turn').classList.add('show')};
+$('bend').onclick=()=>{closeMore();$('reveal').classList.remove('show');win()};
+$('bfull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+$('bsound').onclick=()=>{sound=!sound;$('bsound').textContent='Sound: '+(sound?'on':'off');if(!sound){timerMusicStop();loopStop('intermission',.2)}};
+const setTm=on=>{tmOn=on;store.set('sk_tmon',on?'1':'0');$('btm').textContent='Timer music: '+(on?'on':'off');if(!on)timerMusicStop();else if(S.phase==='drawing')timerMusicStart()};
+$('btm').onclick=()=>setTm(!tmOn);setTm(tmOn);
+$('tmvol').value=tmVol;$('mvol').value=mVol;$('fxvol').value=fxVol;
+$('tmvol').oninput=e=>{tmVol=+e.target.value;store.set('sk_tm',tmVol);loopVol('timer',tmVol)};
+$('mvol').oninput=e=>{mVol=+e.target.value;store.set('sk_m',mVol);loopVol('intermission',mVol)};
+$('fxvol').oninput=e=>{fxVol=+e.target.value;store.set('sk_fx',fxVol);if(A)A.fx.gain.setTargetAtTime(fxVol,A.ac.currentTime,.03)};
+try{const n=JSON.parse(store.get('sk_names')||'null');if(n){$('in0').value=n[0];$('in1').value=n[1]}}catch(e){}
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||$('cards').classList.contains('show'))return;
+  if(S.phase==='drawing'){if(e.key==='g')endTurn('got');if(e.key==='s')endTurn('steal');if(e.key==='t')endTurn('time')}
+  if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();$('undo').click()}});
+render();
+if(location.hash==='#cards')openCards();else setTimeout(()=>$('gate').focus(),50);
+}
+</script>
+</body>
+</html>
