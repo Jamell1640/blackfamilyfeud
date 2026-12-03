@@ -321,7 +321,7 @@ const dname=['','Easy','Medium','Hard'];
 
 /* ---------- sound ---------- */
 const BASE=/\/draw\/?$/.test(location.pathname)||/\/draw\/index\.html$/.test(location.pathname)?'../sounds/':'sounds/';
-const SND={strike:{f:'strike.mp3'},reveal:{f:'reveal.mp3'},cheer:{f:'cheer.mp3'},timer:{f:'timer.mp3'},intermission:{f:'intermission.mp3'}};
+const SND={strike:{f:'strike.mp3'},reveal:{f:'reveal.mp3'},cheer:{f:'cheer.mp3'},timer:{f:'timer2.mp3'},intermission:{f:'intermission.mp3'}};
 let A=null,sound=true,fxVol=1,tmVol=.6,mVol=.5,tmOn=true;
 try{const g=k=>{const v=parseFloat(store.get(k));return isNaN(v)?null:v};fxVol=g('sk_fx')??1;tmVol=g('sk_tm')??.6;mVol=g('sk_m')??.5;tmOn=store.get('sk_tmon')!=='0'}catch(e){}
 for(const k in SND){try{fetch((typeof AUD!=='undefined'&&AUD[k])||BASE+SND[k].f).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){SND[k].data=b;decodeAll()}}).catch(()=>{})}catch(e){}}
