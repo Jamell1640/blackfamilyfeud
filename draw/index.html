@@ -129,6 +129,8 @@ button.b[hidden]{display:none}
 #cards .num{font:900 14px Nunito;color:var(--red);letter-spacing:.08em}
 #cards input{font:400 30px "Permanent Marker",cursive;width:160px;text-align:center;letter-spacing:.14em;padding:6px;border-radius:12px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
 #cards .row{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+@media (min-width:700px){#cards .wc{width:min(640px,92vw);min-height:320px}#cards .wc .big-word{font-size:clamp(48px,7vw,84px)}#cards h1{font-size:40px}#cards .card b{font-size:34px}}
+#cards .wc:not(.hide)::after{content:"hides in a few seconds";position:absolute;bottom:10px;right:14px;font:700 13px Nunito;color:#8a6a45}
 #cards .note{font:700 15px Nunito;color:#3d2611;max-width:440px}
 @media (max-width:820px){.top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.brand,.card{display:none}}
 @media (max-height:520px){.lights{display:none}.ctl{padding:6px 10px}}
@@ -246,16 +248,17 @@ button.b[hidden]{display:none}
 <div class="ov" id="turn"><div class="panel">
   <p id="tround">Turn 1 of 8</p>
   <h2 id="twho">The Johnsons draw!</h2>
-  <p>Drawer: open <b>Word Cards</b> on your phone and enter</p>
+  <p>Drawer: grab the <b>card tablet</b> (or open Word Cards on your phone). Code:</p>
   <div class="code" id="tcode">0000</div>
-  <p>Your word is <b>card <span id="tcard">1</span></b>. Don't let anybody see it.</p>
-  <div class="row"><button class="b hot big" id="bready">Ready, start the timer</button><button class="b" id="bhowphone">How do I open Word Cards?</button></div>
+  <p>Your word is <b>card <span id="tcard">1</span></b>. Tap the card to peek, then hand it back face down.</p>
+  <div class="row"><button class="b hot big" id="bready">Ready, start the timer</button><button class="b" id="bhowphone">How do Word Cards work?</button></div>
 </div></div>
 
 <div class="ov" id="phonehelp"><div class="panel">
-  <h2>Word Cards on a phone</h2>
-  <p>Open this same game link on the drawer's phone and tap <b>Word cards</b> on the welcome screen. Or add <b>#cards</b> to the end of the link.</p>
-  <p>Type the 4-digit code once. Then the phone shows the word for each card number; tap the card to hide it again.</p>
+  <h2>Word Cards</h2>
+  <p><b>Card tablet:</b> open this same game link on a second tablet (or an old phone) and tap <b>Open Word Cards</b> on the welcome screen. Type the 4-digit code once, then pass it to each drawer.</p>
+  <p>The drawer taps the card to peek. It hides itself again after 8 seconds. After each turn, press <b>Next</b> so it matches the card number on the big screen.</p>
+  <p>Drawers can also use their own phones the same way, or add <b>#cards</b> to the end of the link.</p>
   <div class="row"><button class="b hot" id="bphok">Got it</button></div>
 </div></div>
 
@@ -269,7 +272,7 @@ button.b[hidden]{display:none}
 <div id="gate" role="button" tabindex="0" aria-label="Tap anywhere to begin">
   <div><b>Sketch Off</b><svg class="scr" viewBox="0 0 420 28" aria-hidden="true"><path d="M10 18C80 6 150 24 220 12S350 8 410 16" fill="none" stroke="#e23d46" stroke-width="6" stroke-linecap="round"/></svg><i>a Black Family Wars art night · Christmas &amp; Kwanzaa</i>
   <div class="gp">♪ Tap anywhere to begin</div>
-  <div class="alt">On the drawer's phone? <a href="#cards" id="tocards">Open Word Cards</a></div></div>
+  <div class="alt">Is this the <b>card tablet</b> or a drawer's phone? <a href="#cards" id="tocards">Open Word Cards</a></div></div>
 </div>
 
 <div id="cards" aria-label="Word cards">
@@ -281,7 +284,7 @@ button.b[hidden]{display:none}
     <div class="meta" id="cmeta"></div>
   </div>
   <div class="row"><button class="b" id="cprev">← Prev</button><div class="card"><span>Card</span><b id="cn">1</b></div><button class="b hot" id="cnext">Next →</button></div>
-  <p class="note">Tap the card to show or hide your word. Match the card number shown on the big screen.</p>
+  <p class="note">Tap the card to peek at your word. It hides itself after 8 seconds. Press Next after each turn so the card number matches the big screen.</p>
   <button class="b" id="cexit">Back to the game</button>
 </div>
 
@@ -442,8 +445,9 @@ function showCard(){const code=$('ccode').value.replace(/\D/g,'');$('cn').textCo
   const b2=document.createElement('span');b2.className='badge';b2.textContent=w[2];$('cmeta').append(b1,b2)}
 function openCards(){$('gate').classList.add('gone');$('cards').classList.add('show');const sc=store.get('sk_code');if(sc&&!$('ccode').value)$('ccode').value=sc;cN=+(store.get('sk_card')||1);showCard()}
 $('ccode').addEventListener('input',()=>{store.set('sk_code',$('ccode').value);$('wc').classList.add('hide');showCard()});
-$('wc').addEventListener('click',()=>$('wc').classList.toggle('hide'));
-$('wc').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('wc').classList.toggle('hide')}});
+let hideT;const peek=()=>{const w=$('wc');w.classList.toggle('hide');clearTimeout(hideT);if(!w.classList.contains('hide'))hideT=setTimeout(()=>w.classList.add('hide'),8000)};
+$('wc').addEventListener('click',peek);
+$('wc').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();peek()}});
 $('cprev').onclick=()=>{if(cN>1){cN--;store.set('sk_card',cN);$('wc').classList.add('hide');showCard()}};
 $('cnext').onclick=()=>{cN++;store.set('sk_card',cN);$('wc').classList.add('hide');showCard()};
 $('cexit').onclick=()=>{$('cards').classList.remove('show');if(location.hash==='#cards')history.replaceState(null,'',location.pathname+location.search);$('gate').classList.remove('gone')};
